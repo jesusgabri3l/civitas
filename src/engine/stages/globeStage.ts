@@ -44,6 +44,7 @@ import {
   radiansPerPixel,
   rotationMatrix,
   settledDistance,
+  wholeGlobeDistance,
   viewCenter,
 } from './globe/geo';
 import {
@@ -174,6 +175,13 @@ export function createStage(host: StageHost): Stage {
     // Layouts that cannot lift (portrait, split) zoom by scale instead: the globe grows or shrinks around its spot.
     return currentLayout().raisable ? base : 1 + (base - 1) / zoomScale;
   };
+  /** Layouts that cannot lift (phones) zoom out down to the whole globe, like the raised desktop. */
+  const minZoomScale = () =>
+    Math.min(ZOOM_SCALE_MIN, (settledDistance(aspect, GLOBE_FOV, 0, viewportHeight) - 1) / (wholeGlobeDistance(aspect) - 1));
+  /** Start one wheel notch in from the most zoomed-out view, desktop and phone alike. */
+  const startZoomScale = () => minZoomScale() * Math.exp(START_WHEEL_NOTCH * 0.0015);
+  /** The phone start depends on the aspect, so it follows resizes until the visitor zooms. */
+  let zoomTouched = false;
   /** At rest the view looks south of the target, so the cities ride in the visible cap; it fades out as the globe rises or dives, so the camera ends pointing at the city. */
   const restTiltOffset = () =>
     currentLayout().raisable ? REST_TILT_DEGREES * DEG * (1 - raisedAmount()) * (1 - diveAmount) : 0;
@@ -199,7 +207,8 @@ export function createStage(host: StageHost): Stage {
         // The wheel slides between the two framings: resting (big, cropped) and whole globe.
         raiseTarget = Math.min(1, Math.max(0, raiseTarget + deltaPixels * WHEEL_RAISE_PER_PIXEL));
       } else {
-        zoomScaleTarget = Math.min(ZOOM_SCALE_MAX, Math.max(ZOOM_SCALE_MIN, zoomScaleTarget * Math.exp(-deltaPixels * 0.0015)));
+        zoomScaleTarget = Math.min(ZOOM_SCALE_MAX, Math.max(minZoomScale(), zoomScaleTarget * Math.exp(-deltaPixels * 0.0015)));
+        zoomTouched = true;
       }
       markInteracted();
     },
@@ -210,7 +219,8 @@ export function createStage(host: StageHost): Stage {
         raiseTarget = Math.min(1, Math.max(0, raiseTarget - Math.log(ratio) * PINCH_RAISE_PER_LOG));
         return;
       }
-      zoomScaleTarget = Math.min(ZOOM_SCALE_MAX, Math.max(ZOOM_SCALE_MIN, zoomScaleTarget * ratio));
+      zoomScaleTarget = Math.min(ZOOM_SCALE_MAX, Math.max(minZoomScale(), zoomScaleTarget * ratio));
+      zoomTouched = true;
     },
     inertia: () => !prefersReducedMotion(),
   });
@@ -407,7 +417,8 @@ export function createStage(host: StageHost): Stage {
       // Start zoomed out, one wheel notch in from the whole globe.
       raisedLinear = raiseTarget = 1 - START_WHEEL_NOTCH * WHEEL_RAISE_PER_PIXEL;
       interactive = false;
-      zoomScale = zoomScaleTarget = ZOOM_SCALE_MIN * Math.exp(START_WHEEL_NOTCH * 0.0015);
+      zoomScale = zoomScaleTarget = startZoomScale();
+      zoomTouched = false;
       restartIntro();
       enableInteractionWhenIntroEnds();
       setFocusHandler(turnTo);
@@ -542,6 +553,7 @@ export function createStage(host: StageHost): Stage {
     resize(nextAspect) {
       aspect = nextAspect;
       viewportHeight = host.canvas.clientHeight || window.innerHeight;
+      if (!zoomTouched) zoomScale = zoomScaleTarget = startZoomScale();
       if (dollyElapsed >= DOLLY_SECONDS) zoom.snapTo(restDistance());
       stars.setPixelRatio(host.pixelRatio());
       markers.setPixelRatio(host.pixelRatio());

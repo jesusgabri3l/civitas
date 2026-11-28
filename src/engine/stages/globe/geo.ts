@@ -134,6 +134,12 @@ function shortSideHalfTan(aspect: number, fov: number): number {
   return aspect >= 1 ? vertical : vertical * aspect;
 }
 
+/** Camera distance at which the globe's silhouette spans `share` of the screen's short side. */
+export function wholeGlobeDistance(aspect: number, share = 0.92, fov = GLOBE_FOV): number {
+  const needed = 1 / (share * shortSideHalfTan(aspect, fov));
+  return Math.sqrt(1 + needed * needed);
+}
+
 /** Camera distance that shows the whole globe with a margin. */
 export function fitDistance(aspect: number, fov = GLOBE_FOV): number {
   return 1.18 / Math.sin(Math.atan(shortSideHalfTan(aspect, fov)));
