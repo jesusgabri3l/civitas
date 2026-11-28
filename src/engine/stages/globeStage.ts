@@ -82,6 +82,8 @@ const FOCUS_SECONDS = 0.55;
 const DIVE_DISTANCE = 1.15;
 /** Wheel: how much of the rest-to-raised range one pixel of delta covers (wide stacked layout). */
 const WHEEL_RAISE_PER_PIXEL = 0.0012;
+/** The globe starts this many wheel pixels (one notch) in from fully zoomed out. */
+const START_WHEEL_NOTCH = 100;
 /** Other layouts: the zoom scale (1 = the usual framing) the wheel and the pinch may reach, and how fast it follows. */
 const ZOOM_SCALE_MIN = 0.85;
 const ZOOM_SCALE_MAX = 1.7;
@@ -402,10 +404,10 @@ export function createStage(host: StageHost): Stage {
       arcs.restart(!ambientAllowed);
       publishLayout();
       viewportHeight = host.canvas.clientHeight || window.innerHeight;
-      raisedLinear = 0;
+      // Start zoomed out, one wheel notch in from the whole globe.
+      raisedLinear = raiseTarget = 1 - START_WHEEL_NOTCH * WHEEL_RAISE_PER_PIXEL;
       interactive = false;
-      raiseTarget = 0;
-      zoomScale = zoomScaleTarget = 1;
+      zoomScale = zoomScaleTarget = ZOOM_SCALE_MIN * Math.exp(START_WHEEL_NOTCH * 0.0015);
       restartIntro();
       enableInteractionWhenIntroEnds();
       setFocusHandler(turnTo);

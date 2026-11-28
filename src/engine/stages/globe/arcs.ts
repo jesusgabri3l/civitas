@@ -2,7 +2,7 @@ import { BufferAttribute, BufferGeometry, Color, Group, Line, Points, ShaderMate
 import { cities, type City, type DestinationId } from '../../../cities';
 import { $openTooltip } from '../../../state/globeStore';
 import { PALETTE } from './palette';
-import { latLonToVector3 } from './geo';
+import { latLonToVector3, regionOf } from './geo';
 
 /** Arcs visible at rest. */
 const MAX_REST_ARCS = 3;
@@ -173,8 +173,13 @@ export class ArcLayer {
 
   constructor() {
     cities.forEach(({ id, coordinates }) => this.points.set(id, latLonToVector3(coordinates.lat, coordinates.lon)));
+    // Only arcs inside a region (Europe, the Americas): no lines across the ocean.
+    // shortcut: a city outside every region (Asia) gets no arcs; add its region start in geo.ts when it lands.
     this.pairs = cities.flatMap((from, i) =>
-      cities.slice(i + 1).map((to) => ({
+      cities.slice(i + 1).filter((to) => {
+        const region = regionOf(from.coordinates.lon);
+        return region !== null && region === regionOf(to.coordinates.lon);
+      }).map((to) => ({
         key: keyOf(from.id, to.id),
         from: from.id,
         to: to.id,

@@ -9,6 +9,8 @@ import {
   formatCoordinates,
   longitudeFromTimeZone,
   startFocus,
+  AMERICAS,
+  regionOf,
   latLonToVector3,
   orientationFor,
   projectToScreen,
@@ -115,13 +117,21 @@ describe("start in the visitor's region", () => {
     expect(longitudeFromTimeZone('Not/AZone')).toBeNull();
   });
 
-  it('turns to the monument nearest in longitude, Europe when unknown or European', () => {
+  it('turns to the region start around the monument nearest in longitude, Europe when unknown', () => {
     const coordinates = cities.map((city) => city.coordinates);
-    const newYork = cities.find((city) => city.id === 'new-york')!.coordinates;
     expect(startFocus(coordinates, null)).toBe(EUROPE);
     expect(startFocus(coordinates, 15)).toBe(EUROPE);
-    expect(startFocus(coordinates, -75)).toBe(newYork);
-    expect(startFocus(coordinates, -90)).toBe(newYork);
+    expect(startFocus(coordinates, -75)).toBe(AMERICAS);
+    expect(startFocus(coordinates, -90)).toBe(AMERICAS);
+    expect(startFocus(coordinates, -45)).toBe(AMERICAS);
+  });
+
+  it('puts every monument in Europe or the Americas, by longitude', () => {
+    const regionById = Object.fromEntries(cities.map((city) => [city.id, regionOf(city.coordinates.lon)]));
+    expect(regionById['rio-de-janeiro']).toBe(AMERICAS);
+    expect(regionById['san-francisco']).toBe(AMERICAS);
+    expect(regionById.giza).toBe(EUROPE);
+    expect(regionById.paris).toBe(EUROPE);
   });
 });
 

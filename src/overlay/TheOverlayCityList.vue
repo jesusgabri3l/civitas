@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import type { DestinationId } from '../cities';
-import { $openTooltip, hideTooltip, showTooltip } from '../state/globeStore';
+import { $hotspots, $openTooltip, focusCity, hideTooltip, showTooltip } from '../state/globeStore';
 import { useUi } from './useUi';
 
 const { text, cities } = useUi();
 
-const reveal = (id: DestinationId) => showTooltip(id, true);
+// A city on the hidden side of the globe is turned to first, so its tooltip has a dot to sit on.
+const reveal = (id: DestinationId) => {
+  showTooltip(id, true);
+  if (!$hotspots.get().some((item) => item.id === id && item.visible)) void focusCity(id);
+};
 const conceal = (id: DestinationId) => {
   if ($openTooltip.get()?.city === id) hideTooltip();
 };

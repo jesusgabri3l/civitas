@@ -23,11 +23,24 @@ export function longitudeFromTimeZone(timeZone?: string, date = new Date()): num
   }
 }
 
-/** Where the globe starts: Europe or the monument nearest the visitor in longitude (then the auto rotation shows the rest). */
+/** Start for visitors from the Americas: New York, San Francisco and Rio in view (the globe starts zoomed out, so this is the screen center). Tuned by eye. */
+export const AMERICAS = { lat: 11, lon: -59 };
+/** A monument within this longitude of a region start opens on that start instead of on itself. */
+const REGION_LON = 64; // reaches San Francisco (63.5° from AMERICAS), stops short of the Taj Mahal (65° from EUROPE)
+
+const lonGap = (from: number, lon: number) => Math.abs(wrapLongitude(lon - from));
+
+/** The region start (Europe, the Americas) a longitude belongs to, or null if none is within `REGION_LON`. */
+export function regionOf(lon: number): { lat: number; lon: number } | null {
+  const region = lonGap(EUROPE.lon, lon) <= lonGap(AMERICAS.lon, lon) ? EUROPE : AMERICAS;
+  return lonGap(region.lon, lon) <= REGION_LON ? region : null;
+}
+
+/** Where the globe starts: the region start (Europe, the Americas) around the monument nearest the visitor in longitude, else that monument (then the auto rotation shows the rest). */
 export function startFocus(places: readonly { lat: number; lon: number }[], visitorLon: number | null): { lat: number; lon: number } {
   if (visitorLon === null) return EUROPE;
-  const gap = (lon: number) => Math.abs(wrapLongitude(lon - visitorLon));
-  return [EUROPE, ...places].reduce((best, place) => (gap(place.lon) < gap(best.lon) ? place : best));
+  const nearest = [EUROPE, ...places].reduce((best, place) => (lonGap(visitorLon, place.lon) < lonGap(visitorLon, best.lon) ? place : best));
+  return regionOf(nearest.lon) ?? nearest;
 }
 
 /**
