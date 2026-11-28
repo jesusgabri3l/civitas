@@ -87,7 +87,7 @@ const WHEEL_RAISE_PER_PIXEL = 0.0012;
 const START_WHEEL_NOTCH = 100;
 /** Other layouts: the zoom scale (1 = the usual framing) the wheel and the pinch may reach, and how fast it follows. */
 const ZOOM_SCALE_MIN = 0.85;
-const ZOOM_SCALE_MAX = 1.7;
+const ZOOM_SCALE_MAX = 1; // phones: zoom in no further than the old start framing, or the globe climbs behind the headline
 const ZOOM_SCALE_DAMPING = 10;
 /** Seconds the in-scene city dots take to fade in or out as a trip starts or ends (the HTML ones do the opposite). */
 const MARKER_FADE_SECONDS = 0.1;
