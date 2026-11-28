@@ -117,7 +117,7 @@ el capítulo 5 hay dos colores a la vez, nunca tres: minio y rayas, luego rayas 
   - Red: de pilón a pilón, 3 m (10 ft) por fuera de las armaduras a cada lado.
   - Acero estructural: 83.000 t. Peso de las dos torres: 40.200 t.
 - **Escala**: 1:2000 (la maqueta mide 1,37 m de largo). Pedestal largo y bajo; su cara superior es el nivel del agua. Los
-  viaductos de acceso se cortan en el borde del pedestal, como el terreno de Machu Picchu: sin orillas, colinas ni ciudad.
+  viaductos de acceso se cortan en el borde del pedestal, sin orillas, colinas ni ciudad.
 - **Piezas** → primitiva → instancias → estado:
   - Pilares y muro de defensa (anillo de la torre sur) → cajas y `ExtrudeGeometry` → 1 → —
   - Torres (2 patas por torre, celdas que se estrechan, nervaduras verticales de Morrow) → caja unitaria instanciada por celda → 1 InstancedMesh → `towers`, `primer`, `stripes`, `cover`

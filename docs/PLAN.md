@@ -37,4 +37,4 @@ armando, desarmando y transformando su maqueta. El diseño (tipografía, color, 
 7. **Índice y comunidad** — hecho: buscador y filtros del índice conectados; "Suggest a monument" en producción (Turnstile + Google Sheets).
 8. **Pulido y lanzamiento** — deploy hecho; revisado a ojo en desktop y responsive; faltan móviles reales (Lighthouse/SEO lo lleva `seo-workflow`).
 
-Después: más monumentos con el checklist de ART-DIRECTION §7 (Chichén Itzá, Machu Picchu…).
+Después: más monumentos con el checklist de ART-DIRECTION §7 (lista de lanzamiento y estado en `docs/monumentos-lanzamiento.md`).

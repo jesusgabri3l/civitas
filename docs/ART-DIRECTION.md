@@ -82,6 +82,7 @@ Cada ciudad define exactamente esto, y nada más:
 | Nueva York (Estatua de la Libertad) | Libre Caslon Display (`Liberty Enlightening the World`) | Verde abismo `#0B1716` (suelo `#081110`) | Verdigrís `#5FBF9F` (solo en el frente del cambio, el esqueleto y el pedestal al subir) | Los 7 rayos de la corona en abanico | Amanecer frío, bruma salina a ras de suelo; la antorcha da luz propia | La piel pasa del cobre nuevo de 1886 al verde de hoy, de abajo arriba |
 | San Francisco (Golden Gate) | Jost 500 (`Golden Gate Bridge`; primera sans: la letra de la década del puente) | Niebla de tarde `#232220` (suelo `#1B1A18`) | International Orange `#C0362C` (maqueta) y `#F26A3A` para texto, CTA y línea de tiempo (en `theme`, `accent` = `accentStrong`) | Catenaria: el cable entre dos torres con 5 péndolas | Tarde, luz cálida y baja; niebla a ras del agua bajo el tablero | Las rayas negras y amarillas de la Marina cubiertas por el naranja desde las torres (la maqueta va pintada, no de yeso: excepción solo de esta ciudad) |
 | Giza (Gran Pirámide) | Rokkitt 600 (`Akhet Khufu`; primera slab: las "Egyptian" del siglo XIX) | Noche del desierto `#241A0C` (suelo `#1C1409`) | Azul egipcio `#5B8FD9` (un solo valor) | Hilada y revestimiento: el perfil de la pirámide con una ladera escalonada y la otra lisa | Amanecer rasante desde el este, cálido y bajo; arena fina a ras del pedestal | El revestimiento blanco vuelve sobre el núcleo escalonado, de abajo arriba, y se cierra la punta; en el capítulo 5 se retira la mitad este y aparece el corte con el Gran Vacío |
+| Río de Janeiro (Cristo Redentor) | Poiret One 400 (`Cristo Redentor`; grotesca déco de trazo fino, como la estatua art déco) | Vino `#1F1119` | Morado quaresmeira `#A97BDD` (un solo valor) | Pliegues del manto | Hora azul; nubes a ras del pedestal iluminadas desde abajo (sugieren el Corcovado sin modelar la montaña) | El dibujo de 1923 con globo y cruz se transforma en la cruz de brazos abiertos; el rayo de 2014 sobre la mano derecha |
 
 Cada fila sale de un brief aprobado (`docs/briefs/<ciudad>.md`); una ciudad nueva no entra a la tabla hasta la aprobación 1 de la sección 7.
 
@@ -157,7 +158,7 @@ opuesto. Contenido del sitio en inglés; datos históricos verificados con fuent
 - Un efecto atmosférico propio (neblina en Roma, estrellas y luces propias en París).
 - Más detalle donde la identidad lo pide (el enrejado de la Eiffel, los arcos del Coliseo).
 - Color histórico **solo como capítulo** (por ejemplo, la policromía del Partenón), nunca como estado normal. Excepción: el color de hoy cuando el color es la identidad (pátina verde de la Libertad).
-- **Figura humana esculpida e importada como GLB** (aprobado 2026-11-06 para la Estatua de la Libertad), con el mismo yeso y la misma tinta; todo lo demás, en código. Con licencia CC BY: crédito visible en la página (`explore.credit`) y en el brief.
+- **Figura humana esculpida e importada como GLB** (aprobado 2026-11-06 para la Estatua de la Libertad y 2026-11-28 para el Cristo Redentor), con el mismo yeso y la misma tinta; todo lo demás, en código. Con licencia CC BY: crédito visible en la página (`explore.credit`) y en el brief.
 
 ### Nunca
 
