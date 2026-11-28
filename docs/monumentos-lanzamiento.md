@@ -1,6 +1,6 @@
 # Monumentos para el lanzamiento
 
-Decisión del 2026-11-06: Civitas se lanza con **10 monumentos repartidos por el mundo**, no antes. Hechos: Atenas, Roma, París, Nueva York, San Francisco y Guiza (6 de 10).
+Decisión del 2026-11-06: Civitas se lanza con **10 monumentos repartidos por el mundo**, no antes. Hechos: Atenas, Roma, París, Nueva York, San Francisco, Guiza y Río de Janeiro (7 de 10).
 Cada uno sigue el checklist de `ART-DIRECTION.md` §7: identidad y brief aprobados por Jesús antes de escribir código.
 
 Antes del lanzamiento también hace falta **agrupar los hotspots del globo** (Europa ya tiene 3 ciudades juntas). Ver `STATUS.md`.
@@ -15,7 +15,7 @@ Antes del lanzamiento también hace falta **agrupar los hotspots del globo** (Eu
 | 4 | EE. UU. (este) | Estatua de la Libertad | Nueva York | Hecho (publicada el 2026-11-14) |
 | 5 | EE. UU. (oeste) | Golden Gate | San Francisco | Hecho (publicado el 2026-11-24) |
 | 6 | África (noreste) | Gran Pirámide | Guiza (Egipto) | Hecho (publicado el 2026-11-27; `docs/briefs/giza.md`) |
-| 7 | Sudamérica | Machu Picchu | Cusco (Perú) | Elegido; maqueta topográfica aprobada (excepción en ART-DIRECTION §6) |
+| 7 | Sudamérica | Cristo Redentor | Río de Janeiro (Brasil) | Hecho (construido 2026-11-28; reemplaza a Machu Picchu, abajo; `docs/briefs/christ-the-redeemer.md`) |
 | 8 | África (oeste) | Gran Mezquita de Djenné | Djenné (Malí) | Elegido |
 | 9 | Asia (sur) | Taj Mahal | Agra (India) | Elegido |
 | 10 | Asia (este) | Ciudad Prohibida | Pekín | Elegido; enfoque aprobado: solo el eje central (abajo) |
@@ -31,9 +31,11 @@ Por qué esta mezcla: EE. UU. queda en dos costas, Sudamérica va al sur para qu
 
 ## Cómo encajar los dos difíciles en "maqueta de yeso"
 
-### Machu Picchu
+### Machu Picchu (descartado el 2026-11-27)
 
-El problema es que su identidad es la montaña, y ART-DIRECTION prohíbe el paisaje.
+Se construyó entero (maqueta topográfica en yeso y luego con colores de montaña) y no se leía como Machu Picchu: es un paisaje, no un objeto bajo el foco. Jesús lo descartó y se borró el código; lo reemplaza el Cristo Redentor. No volver a proponerlo como maqueta topográfica.
+
+Propuesta original (histórico):
 
 **Propuesta:** la montaña no es paisaje, es **la maqueta misma**. Sería una maqueta topográfica de capas apiladas, como las de los estudios de arquitectura: la cresta entre Machu Picchu y Huayna Picchu hecha con curvas de nivel extruidas en yeso. Encima van las terrazas (que ya son escalones, perfectas para esas capas) y los muros de piedra.
 

@@ -156,7 +156,6 @@ opuesto. Contenido del sitio en inglés; datos históricos verificados con fuent
 - Color del fondo y temperatura de la luz (sección 4).
 - Un efecto atmosférico propio (neblina en Roma, estrellas y luces propias en París).
 - Más detalle donde la identidad lo pide (el enrejado de la Eiffel, los arcos del Coliseo).
-- **Terreno cuando el terreno es el monumento** (aprobado 2026-11-06 para Machu Picchu): maqueta topográfica de capas de yeso apiladas (curvas de nivel extruidas), cortada en el borde sobre el pedestal, sin horizonte ni vegetación. Nunca como fondo o paisaje alrededor.
 - Color histórico **solo como capítulo** (por ejemplo, la policromía del Partenón), nunca como estado normal. Excepción: el color de hoy cuando el color es la identidad (pátina verde de la Libertad).
 - **Figura humana esculpida e importada como GLB** (aprobado 2026-11-06 para la Estatua de la Libertad), con el mismo yeso y la misma tinta; todo lo demás, en código. Con licencia CC BY: crédito visible en la página (`explore.credit`) y en el brief.
 

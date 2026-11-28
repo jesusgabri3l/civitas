@@ -104,8 +104,8 @@ export interface MuseumLabel {
   lines: string[];
 }
 
-/** The fine graphic line under the hero title (docs/ART-DIRECTION.md §4): greek key, double rule, iron truss, the seven rays of a crown, the cable of a bridge between two towers, a pyramid with one stepped slope and one smooth. */
-export type StoryMotif = 'greek-key' | 'double-rule' | 'truss' | 'crown-rays' | 'catenary' | 'courses';
+/** The fine graphic line under the hero title (docs/ART-DIRECTION.md §4): greek key, double rule, iron truss, the seven rays of a crown, the cable of a bridge between two towers, a pyramid with one stepped slope and one smooth, a line with five verticals of uneven length (the straight folds of the mantle). */
+export type StoryMotif = 'greek-key' | 'double-rule' | 'truss' | 'crown-rays' | 'catenary' | 'courses' | 'pregas';
 
 export interface MonumentStory {
   /** Top bar: the city in English and in its own name and script (`cityLocalLang`: its language tag). */
