@@ -58,7 +58,7 @@ $globe-in-duration: 0.4s;
 }
 
 $brand-touch-pad: 0.75rem;
-$brand-line: 1.12 * 0.5; // half of the headline's line-height: its first line is centered this far below its top
+$brand-line: 1.04 * 0.5; // half of the headline's line-height: its first line is centered this far below its top
 
 .the-overlay-brand {
   position: fixed;
@@ -102,14 +102,16 @@ $brand-line: 1.12 * 0.5; // half of the headline's line-height: its first line i
     animation: none;
   }
 
+  // Cap height (like the "C" that opens the name), resting on the baseline with a round letter's overshoot.
   &__globe {
-    width: 0.6em;
-    height: 0.6em;
-    margin-left: 0.05em;
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: 0.16em;
     align-self: baseline;
+    translate: 0 0.05em; // the svg box has room below the circle; a negative margin would not move it in flex
     fill: none;
     stroke: $color-amber;
-    stroke-width: 1.1;
+    stroke-width: 1.4;
     stroke-linecap: round;
   }
 
@@ -121,9 +123,9 @@ $brand-line: 1.12 * 0.5; // half of the headline's line-height: its first line i
     left: $brand-touch-pad;
     margin-top: -0.35rem;
     color: $color-text-muted;
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     font-weight: 400;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.08em; // close tracking: the tagline stays about the width of the name
     line-height: 1;
     white-space: nowrap;
   }

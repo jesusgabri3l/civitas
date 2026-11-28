@@ -56,8 +56,24 @@ const indexOf = (id: DestinationId) => cities.findIndex((destination) => destina
 const pulseDelay = (id: DestinationId) => `${-indexOf(id) * PULSE_STAGGER_SECONDS}s`;
 const enterDelay = (id: DestinationId) => `${indexOf(id) * ENTER_STAGGER_SECONDS}s`;
 const nameOf = (id: DestinationId) => localCities.find((destination) => destination.id === id)?.name ?? id;
-// Labels sit to the right of their dot, unless that would run off the screen.
-const labelOnLeft = (x: number) => x > 0.78;
+// Labels sit to the right of their dot, unless that would run off the screen, or another dot is closer than the label is wide:
+// then the label goes under its dot, centered.
+const LABEL_CHAR_PX = 8; // estimate for the 15 px display font
+const LABEL_GAP_PX = 12;
+const LABEL_LINE_PX = 20;
+type LabelSide = 'right' | 'left' | 'below';
+function labelSide(hotspot: { id: DestinationId; x: number; y: number }): LabelSide {
+  if (hotspot.x > 0.78) return 'left';
+  if (typeof window === 'undefined') return 'right';
+  const width = nameOf(hotspot.id).length * LABEL_CHAR_PX + LABEL_GAP_PX;
+  const blocked = hotspots.value.some((other) => {
+    if (other.id === hotspot.id || !other.visible || other.x <= hotspot.x) return false;
+    const dx = (other.x - hotspot.x) * window.innerWidth;
+    const dy = Math.abs(other.y - hotspot.y) * window.innerHeight;
+    return dx < width && dy < LABEL_LINE_PX;
+  });
+  return blocked ? 'below' : 'right';
+}
 const percent = (fraction: number) => `${(fraction * 100).toFixed(2)}%`;
 
 function onPointerEnter(event: PointerEvent, id: DestinationId) {
@@ -123,7 +139,7 @@ async function onClick(event: MouseEvent, id: DestinationId) {
       v-show="hotspot.visible && !isOpen(hotspot.id)"
       :key="`label-${hotspot.id}`"
       class="the-overlay-hotspots__label"
-      :class="{ 'the-overlay-hotspots__label--left': labelOnLeft(hotspot.x), 'the-overlay-hotspots__label--dimmed': isDimmed(hotspot.id) }"
+      :class="{ [`the-overlay-hotspots__label--${labelSide(hotspot)}`]: true, 'the-overlay-hotspots__label--dimmed': isDimmed(hotspot.id) }"
       :style="{ left: percent(hotspot.x), top: percent(hotspot.y), '--enter-delay': enterDelay(hotspot.id) }"
     >{{ nameOf(hotspot.id) }}</span>
   </div>

@@ -49,6 +49,9 @@ const ogUrl = new URL(ogImage, Astro.site).href;
     {alternates.map(({ hreflang, href }) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Full-bleed PNG for Google results (it shows the favicon in a light circle; the SVG's rounded corners left a white ring). -->
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0b0b0e" />
     <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={jetbrainsMono} as="font" type="font/woff2" crossorigin />

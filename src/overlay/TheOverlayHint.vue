@@ -34,13 +34,13 @@ const dimmed = computed(() => settled.value && ambientActive.value);
 <template>
   <div class="the-overlay-hint" :class="{ 'the-overlay-hint--dimmed': dimmed }" aria-hidden="true" data-hint>
     <p class="the-overlay-hint__item">
-      <span class="the-overlay-hint__key">{{ text.hint.drag }}</span>{{ text.hint.rotate }}
+      <span class="the-overlay-hint__key">{{ text.hint.drag }}</span><span>{{ text.hint.rotate }}</span>
     </p>
     <p class="the-overlay-hint__item">
-      <span class="the-overlay-hint__key">{{ onTouch ? text.hint.pinch : text.hint.scroll }}</span>{{ text.hint.zoom }}
+      <span class="the-overlay-hint__key">{{ onTouch ? text.hint.pinch : text.hint.scroll }}</span><span>{{ text.hint.zoom }}</span>
     </p>
     <p class="the-overlay-hint__item">
-      <span class="the-overlay-hint__key">{{ onTouch ? text.hint.tap : text.hint.click }}</span>{{ text.hint.visit }}
+      <span class="the-overlay-hint__key">{{ onTouch ? text.hint.tap : text.hint.click }}</span><span>{{ text.hint.visit }}</span>
     </p>
   </div>
 </template>

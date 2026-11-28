@@ -24,8 +24,8 @@ $gutter: 1.5rem;
 $overlay-inset: clamp(2.5rem, 5vw, 5rem); // shared side margin of every overlay piece (brand, headline, coordinates, hint)
 
 // Stacked layout: where the headline block starts and how big its text is (the brand lines up with its first line).
-$stacked-headline-top: max(4.25rem, 9vh, calc(env(safe-area-inset-top) + 3.75rem));
-$stacked-headline-font: clamp(1.75rem, 3.4vw + 0.9rem, 4rem);
+$stacked-headline-top: max(3.25rem, 6vh, calc(env(safe-area-inset-top) + 3rem));
+$stacked-headline-font: clamp(1.75rem, min(2.6vw + 0.75rem, 6.8vh), 3.25rem);
 
 // Top bar of a monument page (`components/monument-story`). The Civitas logo docks inside it (`components/overlay-brand`).
 // Monument top bar: one row of touch-target height between equal paddings; the docked logo centers on that row.

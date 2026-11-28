@@ -1,10 +1,10 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
-$brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the logo
+$brand-line: 1.04 * 0.5; // same as overlay-brand: the trigger lines up with the logo
 
 // "Index · N monuments" (top right of the globe) and the side panel it opens. The panel also hosts "Suggest a monument".
-// The corner stacks the trigger and the language switch, both as wide as the trigger.
+// Desktop: the corner stacks the trigger and the language pill; Suggest is fixed bottom right over the coordinates. Narrow: see below.
 .the-overlay-index__corner {
   position: fixed;
   z-index: 5;
@@ -12,6 +12,7 @@ $brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the
   right: max(#{$overlay-inset}, env(safe-area-inset-right));
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 0.5rem;
   pointer-events: none;
 }
@@ -23,6 +24,7 @@ $brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the
   gap: 0.75rem;
   min-height: $touch-target;
   padding: 0 1.1rem;
+  white-space: nowrap;
   border: 1px solid rgba($color-text, 0.24);
   border-radius: 999px;
   background: rgba($color-ink, 0.55);
@@ -56,6 +58,14 @@ $brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the
   @media (min-aspect-ratio: 6/5) {
     .the-overlay-index__corner {
       top: calc(#{$stacked-headline-top} + #{$brand-line} * #{$stacked-headline-font} - #{$touch-target} / 2);
+      align-items: stretch; // the language pill takes the trigger's width
+    }
+
+    // Suggest leaves the corner: bottom right, just above the coordinates.
+    .the-overlay-index__suggest {
+      position: fixed;
+      right: max(#{$overlay-inset}, env(safe-area-inset-right));
+      bottom: calc(max(#{$overlay-inset}, env(safe-area-inset-bottom)) + 1.25rem);
     }
   }
 }
@@ -77,14 +87,9 @@ $brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the
       display: none;
     }
   }
-
-  // The coordinates make room for it.
-  .the-overlay-coordinates {
-    bottom: calc(max(#{$overlay-inset}, env(safe-area-inset-bottom)) + #{$touch-target} + 0.75rem);
-  }
 }
 
-// "Suggest a monument": amber text under the language switch (the hub's CTA color); narrow screens: a round "+" with an amber rim.
+// "Suggest a monument": all amber, bottom right over the coordinates on desktop (the hub's CTA color); narrow screens: a round "+" with an amber rim.
 .the-overlay-index__suggest {
   @include label-mono;
   @include text-halo;
@@ -101,6 +106,10 @@ $brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the
   pointer-events: auto;
   touch-action: none;
 
+  &-arrow {
+    margin-left: 0.5em;
+  }
+
   svg {
     display: none;
     width: 0.875rem;
@@ -110,7 +119,7 @@ $brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the
     stroke-width: 1.4;
   }
 
-  &:hover span {
+  &:hover span:not(.the-overlay-index__suggest-arrow) { // the arrow stays out, or the underline breaks in two
     text-decoration: underline 1px;
     text-underline-offset: 0.3em;
   }
@@ -139,8 +148,9 @@ $brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the
   }
 }
 
-// Language selector (English | Español): under the trigger, same width. Narrow screens: only the other code (EN/ES), round, above
-// the icon-only trigger.
+// Language selector of the hub: plain mono text "EN · ES", no border; the current one full, the other muted. Narrow
+// screens: only the other code (EN/ES), top right on the logo's line.
+// Desktop: the "English | Español" pill (the shared lang-switch) under Index, same width.
 .the-overlay-lang {
   @include label-mono;
   display: flex;
@@ -148,26 +158,30 @@ $brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the
   background: rgba($color-ink, 0.55);
   color: $color-text;
   backdrop-filter: blur(6px);
+  pointer-events: auto;
 
   .lang-switch__option {
     flex: 1;
     justify-content: center;
   }
+
+  .lang-switch__code {
+    display: none;
+  }
 }
 
 @media (max-aspect-ratio: 6/5) {
+  // Narrow screens: no pill, only the other code ("EN") as text, top right on the logo's line.
   .the-overlay-lang {
+    @include text-halo;
+    position: fixed;
+    top: max(1rem, env(safe-area-inset-top));
+    bottom: auto;
+    right: max(#{$overlay-inset}, env(safe-area-inset-right));
     padding: 0;
-
-    .lang-switch__option {
-      min-height: calc(#{$touch-target} - 2px);
-      padding: 0;
-      opacity: 1;
-
-      &[aria-current] {
-        display: none;
-      }
-    }
+    border: 0;
+    background: none;
+    backdrop-filter: none;
 
     .lang-switch__name {
       @include visually-hidden;
@@ -176,6 +190,22 @@ $brand-line: 1.12 * 0.5; // same as overlay-brand: the trigger lines up with the
     .lang-switch__code {
       display: inline;
     }
+
+    .lang-switch__option {
+      justify-content: flex-end;
+      min-width: $touch-target;
+      padding: 0;
+      opacity: 0.7;
+
+      &[aria-current] {
+        display: none;
+      }
+
+      & + .lang-switch__option::before {
+        content: none;
+      }
+    }
+
   }
 }
 

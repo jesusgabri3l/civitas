@@ -70,11 +70,17 @@ const REST_VISIBLE = 0.5;
 export const REST_TILT_DEGREES = 30;
 
 /** Estimated bottom edge of the headline block (0..1 of the height): keep in sync with _overlay-headline.scss (stacked). */
-function headlineReserve(widthPx: number, heightPx: number): number {
-  const font = Math.min(64, Math.max(28, 0.034 * widthPx + 14.4));
-  const top = Math.max(68, 0.09 * heightPx);
-  return Math.min(0.6, (top + 2.24 * font + 46) / heightPx + 72 / heightPx);
+/** Narrow screens: the headline's top, under the logo's own row (the CSS `top` of .the-overlay-headline there, 6rem). */
+const NARROW_HEADLINE_TOP_PX = 96;
+
+function headlineReserve(widthPx: number, heightPx: number, narrow = false): number {
+  const font = Math.min(52, Math.max(28, Math.min(0.026 * widthPx + 12, 0.068 * heightPx)));
+  const top = narrow ? NARROW_HEADLINE_TOP_PX : Math.max(52, 0.06 * heightPx);
+  return Math.min(0.6, (top + 2.08 * font + 32 + 48) / heightPx);
 }
+
+/** Narrow screens: space between the headline block and the settled globe's top edge. */
+const NARROW_TOP_GAP_PX = 24;
 
 const lerp = (from: number, to: number, amount: number) => from + (to - from) * amount;
 
@@ -101,9 +107,11 @@ export function globeLayout(aspect: number, raised = 0, heightPx = 900): GlobeLa
   // Height is 1 here; the short side is the width when portrait.
   const shortSide = Math.min(1, aspect);
   const diameterOfHeight = Math.min(0.64, 1.5 * aspect);
+  // The settled top edge hangs from the headline (the zoom never grows past it: ZOOM_SCALE_MAX = 1); never lower than the old bottom anchor.
+  const topAnchored = headlineReserve(aspect * heightPx, heightPx, true) + NARROW_TOP_GAP_PX / heightPx + diameterOfHeight / 2;
   return {
     centerX: 0.5,
-    centerY: 1 - (diameterOfHeight / 2 + 0.02),
+    centerY: Math.min(topAnchored, 1 - (diameterOfHeight / 2 + 0.02)),
     diameter: diameterOfHeight / shortSide,
     height: diameterOfHeight,
     raisable: false,

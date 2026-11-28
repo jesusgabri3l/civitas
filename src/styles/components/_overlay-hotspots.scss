@@ -149,6 +149,10 @@ $hit-area: 3.5rem;
     &--left {
       transform: translate(calc(-100% - 0.9rem), -50%);
     }
+
+    &--below {
+      transform: translate(-50%, 0.6rem);
+    }
   }
 
   &--entering &__label {

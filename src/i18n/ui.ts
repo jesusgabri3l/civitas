@@ -7,7 +7,7 @@ const en = {
   monumentsListName: 'Civitas monuments',
   /** Accessible name of the language selector. */
   language: 'Language',
-  brand: { label: 'Civitas, back to the globe', tagline: 'The interactive atlas of monuments' },
+  brand: { label: 'Civitas, back to the globe', tagline: 'Atlas of monuments' },
   headline: { lines: ['Every landmark', 'tells a story.'], subtitle: 'Spin the globe. Pick a monument.' },
   tooltip: { tap: 'Tap to visit', click: 'Click to visit' },
   hint: { drag: 'Drag', rotate: 'Rotate', pinch: 'Pinch', scroll: 'Scroll', zoom: 'Zoom', tap: 'Tap', click: 'Click', visit: 'Visit' },
@@ -78,7 +78,7 @@ const es: Ui = {
   skipToContent: 'Saltar al contenido',
   monumentsListName: 'Monumentos de Civitas',
   language: 'Idioma',
-  brand: { label: 'Civitas, volver al globo', tagline: 'El atlas interactivo de monumentos' },
+  brand: { label: 'Civitas, volver al globo', tagline: 'Atlas de monumentos' },
   headline: { lines: ['Cada monumento', 'cuenta una historia.'], subtitle: 'Gira el globo. Elige un monumento.' },
   tooltip: { tap: 'Toca para visitar', click: 'Haz clic para visitar' },
   hint: { drag: 'Arrastra', rotate: 'Gira', pinch: 'Pellizca', scroll: 'Desplaza', zoom: 'Acerca', tap: 'Toca', click: 'Haz clic', visit: 'Visita' },

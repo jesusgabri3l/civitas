@@ -54,10 +54,11 @@ Fuentes con `@fontsource` (OFL, self-host). Cada fuente de ciudad se importa y p
 
 ### Hub (globo)
 
-- Logo arriba a la izquierda: "Civitas" + icono del globo en ámbar; debajo, en mono pequeño, "The interactive atlas of monuments" (se oculta en pantallas angostas y en el logo acoplado de las ciudades).
+- Logo arriba a la izquierda: "Civitas" + icono del globo en ámbar a altura de mayúsculas (0.8em, trazo 1.4, 0.16em de aire); debajo, en mono 11 px con tracking 0.08em, "Atlas of monuments" / "Atlas de monumentos", más o menos del ancho del nombre (se oculta en pantallas angostas y en el logo acoplado de las ciudades).
 - Titular centrado arriba en Fraunces 600; subtítulo mono en ámbar.
 - Botón **Index · N monuments** (sin atajo de teclado) arriba a la derecha: panel lateral con buscador, filtros por región y lista cronológica.
-- **Suggest a monument** en la misma columna, bajo el selector de idioma: texto ámbar en escritorio, círculo con "+" y borde ámbar en pantallas angostas. Abre el panel directo en el formulario, sin flecha de atrás; desde el estado vacío del buscador se abre con flecha de vuelta a la lista.
+- **Idioma del hub**: escritorio, la pastilla "English | Español" (lang-switch compartido) bajo Index, del mismo ancho, arriba a la derecha. Móvil y pantallas angostas: solo el código del otro idioma ("EN") como texto mono 11 px al 70 %, arriba a la derecha en la línea del logo, con 44 px de toque; abajo quedan solo "+" y buscar.
+- **Suggest a monument** en escritorio abajo a la derecha, justo encima de las coordenadas: texto mono todo en ámbar en escritorio (es acción; decisión de Jesús 2026-11-28), círculo con "+" y borde ámbar en pantallas angostas. Abre el panel directo en el formulario, sin flecha de atrás; desde el estado vacío del buscador se abre con flecha de vuelta a la lista.
 - Controles (Drag / Scroll / Click) como lista discreta abajo a la izquierda, sin pastillas: el globo queda libre para interactuar.
 - Coordenadas en vivo abajo a la derecha.
 - Tooltip de ciudad: tarjeta oscura sutil (`rgba(ink, .78)`, desenfoque, borde al 14 %) para que no se pierda sobre el globo claro.

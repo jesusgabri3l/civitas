@@ -128,7 +128,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- The trigger and the language switch share one column, so the switch takes the trigger's width. -->
+  <!-- Desktop: Index with the language pill under it; Suggest is fixed bottom right by CSS. Narrow: the language goes top right, Index and Suggest to the bottom. -->
   <div class="the-overlay-index__corner">
     <button ref="trigger" type="button" class="the-overlay-index__trigger" :aria-label="text.index.trigger(monumentIndex.length)" aria-haspopup="dialog" :aria-expanded="open" @click="show()">
       <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="4.5" /><path d="M9.4 9.4 13 13" /></svg>
@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
     <TheOverlayLang />
     <button type="button" class="the-overlay-index__suggest" :aria-label="suggestLabel" aria-haspopup="dialog" @click="openSuggest">
       <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 2v10M2 7h10" /></svg>
-      <span>{{ text.index.suggest }}</span>
+      <span>{{ text.index.suggest.replace(/\s*→$/, '') }}</span><span class="the-overlay-index__suggest-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 

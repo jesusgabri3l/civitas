@@ -21,15 +21,16 @@
   pointer-events: none;
 }
 
-// Controls: a quiet list in the bottom-left corner, no pills, so the globe stays free to grab. Amber key, muted action.
+// Controls: a quiet list in the bottom-left corner, no pills, so the globe stays free to grab. Light key, muted action, two aligned columns.
 // They quiet down after a few seconds of use and come back at full strength when the user goes idle.
 .the-overlay-hint {
   position: fixed;
   left: max(#{$overlay-inset}, env(safe-area-inset-left));
   bottom: max(#{$overlay-inset}, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 0.45rem 0.75rem;
+  align-items: baseline;
   margin: 0;
   text-align: left;
   pointer-events: none;
@@ -39,30 +40,30 @@
   &__item {
     @include label-mono;
     @include text-halo;
-    display: flex;
-    gap: 0.75rem;
+    display: contents; // key and action are the row's two grid cells
     margin: 0;
     color: $color-text-muted;
     white-space: nowrap;
   }
 
   &__key {
-    display: inline-block;
-    min-width: 4.2em;
-    color: $color-amber;
+    color: $color-text;
   }
 
   &--dimmed {
-    opacity: 0.4;
+    opacity: 0.8;
   }
 }
 
-// Phones: the coordinates go (the index button and the controls share the bottom), the controls get smaller.
-@media (max-width: 40rem) {
+// Narrow screens: the coordinates go (the buttons and the controls share the bottom; on a vertical tablet they sat under the "EN" circle).
+@media (max-aspect-ratio: 6/5) {
   .the-overlay-coordinates {
     display: none;
   }
+}
 
+// Phones: the controls get smaller.
+@media (max-width: 40rem) {
   .the-overlay-hint__item {
     font-size: 0.625rem;
     letter-spacing: 0.1em;
