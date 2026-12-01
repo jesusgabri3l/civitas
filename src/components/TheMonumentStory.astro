@@ -16,6 +16,10 @@ const all = [hero, ...chapters];
 const lang = langFrom(Astro.currentLocale);
 const text = ui[lang].story;
 const globeHref = withLang(lang, '/');
+// Motif of the toron: pairs of short sticks crossing a line, at a regular rhythm (viewBox 360 x 14).
+const toronSticks = Array.from({ length: 15 }, (_, index) => 12 + index * 24)
+  .map((x) => `M${x} 2.5 V11.5 M${x + 5} 2.5 V11.5`)
+  .join(' ');
 // Motif of the crown: seven rays fanned over a base line (viewBox 360 x 14).
 const crownRays = [-72, -48, -24, 0, 24, 48, 72]
   .map((degrees) => {
@@ -78,6 +82,12 @@ const crownRays = [-72, -48, -24, 0, 24, 48, 72]
         <>
           <path d="M0 13.5 H360" />
           <path d="M150 13.5 V3.5 M165 13.5 V8 M180 13.5 V1.5 M195 13.5 V9.5 M210 13.5 V5" />
+        </>
+      )}
+      {story.motif === 'toron' && (
+        <>
+          <path d="M0 7 H360" />
+          <path d={toronSticks} />
         </>
       )}
       {story.motif === 'courses' && (

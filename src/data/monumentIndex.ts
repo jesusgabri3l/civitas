@@ -32,7 +32,6 @@ interface SoonTexts {
 const soon: readonly (SoonTexts & { year: number; region: Region; keywords: readonly string[]; es: SoonTexts })[] = [
   { monument: 'Forbidden City', place: 'Beijing, China', date: '1420', year: 1420, region: 'Asia', keywords: ['Gugong', '故宫', 'Imperial Palace', 'Ming'], es: { monument: 'Ciudad Prohibida', place: 'Pekín, China', date: '1420' } },
   { monument: 'Taj Mahal', place: 'Agra, India', date: '1653', year: 1653, region: 'Asia', keywords: ['Mughal', 'Mausoleum', 'Shah Jahan'], es: { monument: 'Taj Mahal', place: 'Agra, India', date: '1653' } },
-  { monument: 'Great Mosque of Djenné', place: 'Djenné, Mali', date: '1907', year: 1907, region: 'Africa', keywords: ['Djenne', 'Mud mosque', 'Sudano-Sahelian', 'Crépissage'], es: { monument: 'Gran Mezquita de Djenné', place: 'Djenné, Malí', date: '1907' } },
 ];
 
 function buildIndex(lang: Lang): readonly MonumentIndexEntry[] {

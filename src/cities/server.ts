@@ -3,6 +3,9 @@ import type { Lang } from '../i18n/lang';
 import { fontPreloads as athensFonts } from './athens/fonts';
 import { story as athensStory } from './athens/story';
 import { story as athensStoryEs } from './athens/story.es';
+import { fontPreloads as djenneFonts } from './djenne/fonts';
+import { story as djenneStory } from './djenne/story';
+import { story as djenneStoryEs } from './djenne/story.es';
 import { fontPreloads as gizaFonts } from './giza/fonts';
 import { story as gizaStory } from './giza/story';
 import { story as gizaStoryEs } from './giza/story.es';
@@ -26,8 +29,8 @@ import type { MonumentStory } from './types';
 
 /** The story of each monument that has its page built, per language. A city without one shows its stage alone. */
 export const monumentStories: Record<Lang, Partial<Record<DestinationId, MonumentStory>>> = {
-  en: { athens: athensStory, rome: romeStory, paris: parisStory, 'new-york': newYorkStory, 'san-francisco': sanFranciscoStory, giza: gizaStory, 'rio-de-janeiro': rioStory },
-  es: { athens: athensStoryEs, rome: romeStoryEs, paris: parisStoryEs, 'new-york': newYorkStoryEs, 'san-francisco': sanFranciscoStoryEs, giza: gizaStoryEs, 'rio-de-janeiro': rioStoryEs },
+  en: { athens: athensStory, rome: romeStory, paris: parisStory, 'new-york': newYorkStory, 'san-francisco': sanFranciscoStory, giza: gizaStory, 'rio-de-janeiro': rioStory, djenne: djenneStory },
+  es: { athens: athensStoryEs, rome: romeStoryEs, paris: parisStoryEs, 'new-york': newYorkStoryEs, 'san-francisco': sanFranciscoStoryEs, giza: gizaStoryEs, 'rio-de-janeiro': rioStoryEs, djenne: djenneStoryEs },
 };
 
 /** Fonts to preload on the page of each city (all their CSS is imported here, so SPA navigation finds them ready). */
@@ -39,4 +42,5 @@ export const fontPreloads: Record<DestinationId, string[]> = {
   'san-francisco': sanFranciscoFonts,
   giza: gizaFonts,
   'rio-de-janeiro': rioFonts,
+  djenne: djenneFonts,
 };
