@@ -84,7 +84,10 @@ const smooth = (value: number) => {
   return t * t * (3 - 2 * t);
 };
 /** How much of band `band` has risen (0..1) for a `courses` value. */
-const risen = (state: GizaState, band: number) => smooth(state.courses * PYRAMID.bands - band);
+/** Bands that grow or shrink at once: a soft front, so the trunk rises and comes down as a slope, not slab by slab (the base band, as wide as the pyramid, went away in one cut). */
+const FRONT_BANDS = 6;
+/** The base band never goes: taken down, the pyramid leaves it as the platform the plateau is traced on and the trunk rises from. */
+const risen = (state: GizaState, band: number) => (band === 0 ? 1 : smooth((state.courses * (PYRAMID.bands + FRONT_BANDS) - band) / FRONT_BANDS));
 /** The heap of Tura stone that waits beside the east face while the casing is laid (it shrinks as the casing rises). */
 const turaPile = (casing: number) => smooth(casing / 0.12) * (1 - smooth((casing - 0.75) / 0.25));
 
@@ -154,6 +157,8 @@ export class GreatPyramid implements MonumentModel<GizaState> {
   private highlight: GizaPart | null = null;
   private matricesPlaced = false;
   private casingFront = -2;
+  /** Whether the core was last moving up (laid) or down (taken down); kept while it stands still. */
+  private laying = true;
 
   private constructor() {
     this.root.name = 'great-pyramid';
@@ -253,7 +258,9 @@ export class GreatPyramid implements MonumentModel<GizaState> {
           for (let j = 0; j < heap.nz; j++) {
             if (layer > 0 && this.random() < 0.3) continue;
             const jitter = () => (this.random() - 0.5) * 0.6;
-            spots.push(new Vector3(heap.cx + (i - (heap.nx - 1) / 2) * sx * 1.1 + jitter(), layer * sy + sy / 2, heap.cz + (j - (heap.nz - 1) / 2) * sz * 1.1 + jitter()));
+            // The heaps inside the square stand on the base band, which stays.
+            const floor = Math.abs(heap.cx) < PYRAMID.halfBase && Math.abs(heap.cz) < PYRAMID.halfBase ? BAND_HEIGHT : 0;
+            spots.push(new Vector3(heap.cx + (i - (heap.nx - 1) / 2) * sx * 1.1 + jitter(), floor + layer * sy + sy / 2, heap.cz + (j - (heap.nz - 1) / 2) * sz * 1.1 + jitter()));
           }
         }
       }
@@ -369,6 +376,7 @@ export class GreatPyramid implements MonumentModel<GizaState> {
   /** The square of the base with its four cardinal marks, and the dashed outlines of the Big Void and of the north corridor (drawing, not surface: out of the ink pass). */
   private buildLines() {
     const b = PYRAMID.halfBase;
+    // On the pedestal: the square of the base runs just outside the base band, which stays.
     const y = 0.3;
     const points: number[] = [];
     const segment = (ax: number, ay: number, az: number, bx: number, by: number, bz: number) => points.push(ax, ay, az, bx, by, bz);
@@ -454,7 +462,9 @@ export class GreatPyramid implements MonumentModel<GizaState> {
           position.x += RETIRE.slide * state.section;
           scale.multiplyScalar(shrink);
         }
-        return grown > 0 && grown < 1;
+        // A band is a slab as wide as the pyramid (and the tip a lone block on top): in accent it read as a blue patch. The
+        // markers of the interior carry the accent of the work.
+        return false;
       }
       case 'marker': {
         const grown = state.courses >= 0.995 ? 0 : risen(state, role.band);
@@ -475,8 +485,10 @@ export class GreatPyramid implements MonumentModel<GizaState> {
         position.lerpVectors(role.from, role.to, t);
         position.y = role.from.y + (role.to.y - role.from.y) * t * t;
         quaternion.setFromEuler(euler.set(role.spin.x * t, role.spin.y * t, role.spin.z * t));
-        // Only while there is a casing to fall (chapter 1 resets `strip` once the casing is gone: no stones fly back).
-        scale.multiplyScalar(smooth(t / 0.1) * (1 - smooth((t - 0.7) / 0.3)) * smooth(state.casing / 0.05));
+        // Only while the whole pyramid stands in its casing (the stripping): when a fast scroll eases the casing, the core and the
+        // stripping at once (into chapter 1, or back), the stones would fly around the base out of nowhere.
+        const whole = state.casing > 0.999 && state.courses > 0.999 ? 1 : 0;
+        scale.multiplyScalar(smooth(t / 0.1) * (1 - smooth((t - 0.7) / 0.3)) * whole);
         return true;
       }
       case 'foot':
@@ -504,6 +516,9 @@ export class GreatPyramid implements MonumentModel<GizaState> {
     const shapeMoved =
       !this.matricesPlaced || (['quarries', 'courses', 'casing', 'strip', 'tunnel', 'section'] as const).some((key) => state[key] !== this.state[key]);
     this.matricesPlaced = true;
+    // The markers show where the interior is being laid: taken down (into chapter 1, or scrolling back) they stay plaster.
+    if (state.courses !== this.state.courses) this.laying = state.courses > this.state.courses;
+    const { laying } = this;
     Object.assign(this.state, state);
 
     this.pieces.forEach((piece, index) => {
@@ -514,7 +529,7 @@ export class GreatPyramid implements MonumentModel<GizaState> {
         matrix.compose(position, quaternion, scale);
         this.boxes.setMatrixAt(index, matrix);
       }
-      color.setHex(moving ? COLORS.accent : piece.tint);
+      color.setHex(moving && (laying || piece.role.kind !== 'marker') ? COLORS.accent : piece.tint);
       // In Explore the chosen part goes to the accent and the rest sinks toward the ground.
       if (this.highlight) applyExploreFocus(color, piece.part === this.highlight, accent, ground);
       this.boxes.setColorAt(index, color);

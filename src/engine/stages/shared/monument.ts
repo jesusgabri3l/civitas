@@ -131,6 +131,8 @@ export interface MonumentDefinition<S extends Record<string, number>> {
   /** State for a chapter and its progress; with reduced motion `finalStateFor` (the state a chapter ends in). */
   stateFor(chapter: number, t: number): S;
   finalStateFor(chapter: number): S;
+  /** How fast the maquette follows the scroll (per second; default `STATE_DAMPING`). Lower glides: wheel steps blend into one motion. */
+  damping?: number;
   /**
    * The Explore chapter (the last one): drag to turn the maquette within `orbit`, tap a part, and `views` the visitor can switch
    * between (named states; their ids are the ones of the page's view buttons). `focus`: optional close shots for small parts
@@ -287,7 +289,7 @@ export function createMonumentStage<S extends Record<string, number>>(host: Stag
   /** Eases the maquette toward the goal state. Returns true while it still moves. */
   function updateState(deltaSeconds: number): boolean {
     if (!model) return false;
-    const k = prefersReducedMotion() ? 1 : 1 - Math.exp(-STATE_DAMPING * deltaSeconds);
+    const k = prefersReducedMotion() ? 1 : 1 - Math.exp(-(definition.damping ?? STATE_DAMPING) * deltaSeconds);
     let moving = false;
     for (const key of Object.keys(now) as (keyof S)[]) {
       const delta = (goal[key] as number) - (now[key] as number);

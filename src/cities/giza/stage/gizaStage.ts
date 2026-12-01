@@ -15,6 +15,8 @@ export function createStage(host: StageHost): Stage {
     warmUp: WARM_UP,
     stateFor,
     finalStateFor,
+    // The teardown and the courses take a whole band of scroll each: followed slower, the wheel steps read as one motion.
+    damping: 2.5,
     explore: EXPLORE,
   });
 }

@@ -158,15 +158,16 @@ export function stateFor(chapter: number, t: number): GizaState {
       // foot last, the stripping reset once nothing shows it), then the square is traced and the heaps of stone arrive.
       return {
         ...NONE,
-        courses: 1 - span(t, 0, 0.35),
-        tunnel: 1 - span(t, 0, 0.08),
-        casing: 1 - span(t, 0.3, 0.36),
-        strip: 1 - span(t, 0.37, 0.4),
-        plateau: span(t, 0.38, 0.62),
-        quarries: span(t, 0.55, 0.92),
+        courses: 1 - span(t, 0, 0.5),
+        tunnel: 1 - span(t, 0, 0.1),
+        casing: 1 - span(t, 0.44, 0.5),
+        strip: 1 - span(t, 0.51, 0.54),
+        plateau: span(t, 0.52, 0.72),
+        quarries: span(t, 0.66, 0.96),
       };
     case 2:
-      return { ...NONE, plateau: 1 - span(t, 0, 0.12), quarries: 1 - span(t, 0, 0.12), courses: span(t, 0.08, 0.92) };
+      // The square and the heaps go first, then the trunk rises: one after the other, not at once.
+      return { ...NONE, plateau: 1 - span(t, 0, 0.25), quarries: 1 - span(t, 0, 0.25), courses: span(t, 0.22, 0.95) };
     case 3:
       return { ...NONE, courses: 1, casing: span(t, 0.08, 0.85) };
     case 4:
