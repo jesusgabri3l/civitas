@@ -26,6 +26,7 @@ const MOMENTS = {
   'san-francisco': { chapter: 6 }, // Explore: the whole orange bridge
   giza: { chapter: 3, t: 1 }, // The casing closed, smooth and white
   'rio-de-janeiro': { chapter: 5, t: 0.4 }, // The lightning striking the right hand
+  djenne: { chapter: 5, t: 0.6 }, // Crépissage: the new coat of wet mud climbing the east wall
 };
 const HOME = { name: 'Civitas', kicker: 'The world’s monuments', display: "'Fraunces', Georgia, serif", weight: 600, accent: '#e8a33d', atTop: true };
 

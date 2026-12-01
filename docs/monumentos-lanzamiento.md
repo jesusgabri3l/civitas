@@ -1,6 +1,6 @@
 # Monumentos para el lanzamiento
 
-Decisión del 2026-11-06: Civitas se lanza con **10 monumentos repartidos por el mundo**, no antes. Hechos: Atenas, Roma, París, Nueva York, San Francisco, Guiza y Río de Janeiro (7 de 10).
+Decisión del 2026-11-06: Civitas se lanza con **10 monumentos repartidos por el mundo**, no antes. Hechos: Atenas, Roma, París, Nueva York, San Francisco, Guiza, Río de Janeiro y Djenné (8 de 10).
 Cada uno sigue el checklist de `ART-DIRECTION.md` §7: identidad y brief aprobados por Jesús antes de escribir código.
 
 Agrupar los hotspots del globo: descartado por ahora (2026-11-28); revisar al sumar las 10. Ver `STATUS.md`.
@@ -16,7 +16,7 @@ Agrupar los hotspots del globo: descartado por ahora (2026-11-28); revisar al su
 | 5 | EE. UU. (oeste) | Golden Gate | San Francisco | Hecho (publicado el 2026-11-24) |
 | 6 | África (noreste) | Gran Pirámide | Guiza (Egipto) | Hecho (publicado el 2026-11-27; `docs/briefs/giza.md`) |
 | 7 | Sudamérica | Cristo Redentor | Río de Janeiro (Brasil) | Hecho (construido 2026-11-28; reemplaza a Machu Picchu, abajo; `docs/briefs/christ-the-redeemer.md`) |
-| 8 | África (oeste) | Gran Mezquita de Djenné | Djenné (Malí) | Construida, en revisión (2026-11-30) |
+| 8 | África (oeste) | Gran Mezquita de Djenné | Djenné (Malí) | Hecho (publicado el 2026-12-01; `docs/briefs/djenne.md`) |
 | 9 | Asia (sur) | Taj Mahal | Agra (India) | Elegido |
 | 10 | Asia (este) | Ciudad Prohibida | Pekín | Elegido; enfoque aprobado: solo el eje central (abajo) |
 

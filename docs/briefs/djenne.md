@@ -2,7 +2,7 @@
 
 Copiar este archivo como `docs/briefs/<ciudad>.md` y llenarlo **antes de escribir código** (ART-DIRECTION §7).
 
-Estado: `construida, en revisión` (aprobación 2 delegada por Jesús 2026-11-30; página en `src/cities/djenne/`, sin commit; falta la aprobación 3 y la fase C de SEO)
+Estado: `publicado` (aprobación 3 el 2026-11-30, SEO fase C y publicada el 2026-12-01)
 Aprobado por: Jesús (identidad A · La piel nueva; maqueta en barro; título en latín `Djenné` con Alkalami, el árabe pasa a la ficha) · Fecha: 2026-11-29
 
 ## 1. Identidad (ART-DIRECTION §4)
@@ -243,8 +243,8 @@ su texto y sus citas). Resultado:
 
 ## 9. SEO
 
-Se llena en la fase C (ART-DIRECTION §7), después de que Jesús apruebe la página construida.
+Fase C hecha el 2026-12-01 (búsquedas de Google Suggest: made of, how was it built, replastering, when was it built).
 
-- **Title** (60 caracteres o menos, monumento + ciudad + "3D", termina en "— Civitas"):
-- **Meta description** (140 a 160 caracteres, qué hace el visitante con el monumento, sin hablar de la técnica):
-- **Imagen OG**: qué capítulo o vista de la maqueta se captura (el momento compartible).
+- **Title**: The Great Mosque of Djenné in 3D — Civitas / La Gran Mezquita de Djenné en 3D — Civitas
+- **Meta description** (154 / 150 caracteres): The Great Mosque of Djenné, rebuilt in 1907, is made of mud and replastered every year. See how it was built, wears down in the rains and gets a new coat. / La Gran Mezquita de Djenné, de 1907, es de barro y se revoca cada año. Mira cómo se construyó, cómo la gastan las lluvias y cómo recibe su capa nueva.
+- **Imagen OG**: capítulo 5 (Crépissage) al 60 %, la capa nueva subiendo por el muro este (`public/og/djenne.jpg`).

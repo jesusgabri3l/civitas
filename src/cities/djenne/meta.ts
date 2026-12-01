@@ -3,7 +3,6 @@ import type { CityMeta } from '../types';
 /**
  * Djenné: night of the delta (olive), water blue. Alkalami is the sudani hand of the Arabic script of West Africa; the Latin title
  * uses its Latin glyphs and the Arabic name goes in the museum label. The maquette is painted in three earth tones (docs/briefs/djenne.md).
- * `title`, `description` and `ogImage` are provisional until the SEO phase.
  */
 export const meta = {
   id: 'djenne',
@@ -11,7 +10,7 @@ export const meta = {
   name: 'Djenné',
   monument: 'Great Mosque of Djenné',
   title: 'The Great Mosque of Djenné in 3D — Civitas',
-  description: 'Every year Djenné replasters its mosque with fresh mud. See the Great Mosque rebuilt in 1907, wear down in the rains and get its new coat, from the bottom up.',
+  description: 'The Great Mosque of Djenné, rebuilt in 1907, is made of mud and replastered every year. See how it was built, wears down in the rains and gets a new coat.',
   ogImage: '/og/djenne.jpg',
   ogImageAlt: 'The Great Mosque of Djenné, its towers and palm toron, with a fresh coat of mud climbing the east wall.',
   intro: 'Djenné, a dry morning over the market and the mud mosque.',
@@ -27,7 +26,7 @@ export const meta = {
     name: 'Djenné',
     monument: 'Gran Mezquita de Djenné',
     title: 'La Gran Mezquita de Djenné en 3D — Civitas',
-    description: 'Cada año Djenné vuelve a revocar su mezquita con barro nuevo. Mira la Gran Mezquita de 1907 desgastarse con las lluvias y recibir su capa nueva, de abajo arriba.',
+    description: 'La Gran Mezquita de Djenné, de 1907, es de barro y se revoca cada año. Mira cómo se construyó, cómo la gastan las lluvias y cómo recibe su capa nueva.',
     ogImageAlt: 'La Gran Mezquita de Djenné, con sus torres y sus toron de palma, y una capa nueva de barro que sube por el muro este.',
     intro: 'Djenné, una mañana seca sobre el mercado y la mezquita de barro.',
     country: 'Malí',
