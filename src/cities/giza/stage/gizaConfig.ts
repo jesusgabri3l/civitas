@@ -154,8 +154,17 @@ export function stateFor(chapter: number, t: number): GizaState {
     case 0:
       return { ...REST };
     case 1:
-      // Back to the plateau: the pyramid goes, the square is traced and the heaps of stone arrive.
-      return { ...NONE, plateau: span(t, 0.05, 0.4), quarries: span(t, 0.35, 0.9) };
+      // Back to the plateau: the pyramid is taken down band by band with the scroll (the tunnel first, the casing stones at the
+      // foot last, the stripping reset once nothing shows it), then the square is traced and the heaps of stone arrive.
+      return {
+        ...NONE,
+        courses: 1 - span(t, 0, 0.35),
+        tunnel: 1 - span(t, 0, 0.08),
+        casing: 1 - span(t, 0.3, 0.36),
+        strip: 1 - span(t, 0.37, 0.4),
+        plateau: span(t, 0.38, 0.62),
+        quarries: span(t, 0.55, 0.92),
+      };
     case 2:
       return { ...NONE, plateau: 1 - span(t, 0, 0.12), quarries: 1 - span(t, 0, 0.12), courses: span(t, 0.08, 0.92) };
     case 3:

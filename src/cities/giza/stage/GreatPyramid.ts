@@ -475,7 +475,8 @@ export class GreatPyramid implements MonumentModel<GizaState> {
         position.lerpVectors(role.from, role.to, t);
         position.y = role.from.y + (role.to.y - role.from.y) * t * t;
         quaternion.setFromEuler(euler.set(role.spin.x * t, role.spin.y * t, role.spin.z * t));
-        scale.multiplyScalar(smooth(t / 0.1) * (1 - smooth((t - 0.7) / 0.3)));
+        // Only while there is a casing to fall (chapter 1 resets `strip` once the casing is gone: no stones fly back).
+        scale.multiplyScalar(smooth(t / 0.1) * (1 - smooth((t - 0.7) / 0.3)) * smooth(state.casing / 0.05));
         return true;
       }
       case 'foot':
@@ -523,7 +524,10 @@ export class GreatPyramid implements MonumentModel<GizaState> {
 
     // Casing: bands from the base up, as many as it has risen and the fall from the top has left.
     const bands = PYRAMID.bands;
-    const shown = Math.max(0, Math.min(bands, Math.ceil(Math.min(state.casing, 1 - state.strip) * bands - 1e-6)));
+    // The story lays the casing with nothing stripped and strips it only once it is whole; both moving at once only happens while
+    // the maquette eases a jump (back to the hero), and then none shows: before, its bottom band stayed on, in accent, for a second.
+    const skin = state.strip > 0.001 && state.casing < 0.999 ? 0 : Math.min(state.casing, 1 - state.strip);
+    const shown = Math.max(0, Math.min(bands, Math.round(skin * bands)));
     this.casing.geometry.setDrawRange(0, shown * CASING_INDICES_PER_BAND);
     this.casing.visible = shown > 0;
     // The front (the band that is being laid or that is about to fall) is in accent.

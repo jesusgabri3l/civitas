@@ -151,6 +151,8 @@ const CAMERA_NEAR = 1;
 const CAMERA_FAR = 2600;
 /** Slow sway of the presentation shot (degrees, radians per second). */
 const HERO_SWAY = { degrees: 3, speed: 0.22 } as const;
+/** How fast the sway fades out when the story leaves the hero, and back in when it returns (per second). */
+const SWAY_FADE = 3;
 /** The maquette eases toward the state the scroll asks for. */
 const STATE_DAMPING = 6;
 const SETTLED = 0.001;
@@ -185,6 +187,8 @@ export function createMonumentStage<S extends Record<string, number>>(host: Stag
   let entryAway = 0;
   let time = 0;
   let inHero = true;
+  /** 0..1: how much of the hero sway is on. It eases: switched on and off at once, the camera jumped by the sway it had. */
+  let swayWeight = 1;
   let lastActivityAt = performance.now();
   const now = { ...definition.rest } as S;
   let goal = { ...definition.rest } as S;
@@ -254,7 +258,7 @@ export function createMonumentStage<S extends Record<string, number>>(host: Stag
     const distance = Math.hypot(shot.radius, shot.height) + ENTRY.dolly * entryAway;
     const { pose } = orbit;
     const elevation = Math.atan2(shot.height, shot.radius) + toRadians(pose.pitch + ENTRY.pitch * entryAway);
-    const sway = inHero && !prefersReducedMotion() ? Math.sin(time * HERO_SWAY.speed) * HERO_SWAY.degrees : 0;
+    const sway = prefersReducedMotion() ? 0 : Math.sin(time * HERO_SWAY.speed) * HERO_SWAY.degrees * swayWeight;
     const azimuth = shot.angle + toRadians(pose.yaw + sway + ENTRY.yaw * entryAway);
     camera.position.set(
       target.x + distance * Math.cos(elevation) * Math.cos(azimuth),
@@ -370,6 +374,7 @@ export function createMonumentStage<S extends Record<string, number>>(host: Stag
       // moves when the story arrives after the trip.
       story.jumpTo(0, 1);
       inHero = true;
+      swayWeight = 1;
       goal = goalFor(0, 1);
       Object.assign(now, goal);
       chapterNow = 0;
@@ -400,6 +405,12 @@ export function createMonumentStage<S extends Record<string, number>>(host: Stag
       const stateMoving = updateState(deltaSeconds);
       const zoomMoving = updateZoom(deltaSeconds);
       const modelMoving = model?.update?.(deltaSeconds) ?? false;
+      const swayGoal = inHero ? 1 : 0;
+      const swayMoving = swayWeight !== swayGoal;
+      if (swayMoving) {
+        const next = swayWeight + (swayGoal - swayWeight) * (1 - Math.exp(-SWAY_FADE * deltaSeconds));
+        swayWeight = Math.abs(swayGoal - next) < SETTLED ? swayGoal : next;
+      }
       const idleSeconds = (performance.now() - lastActivityAt) / 1000;
       const ambient = !prefersReducedMotion() && idleSeconds < host.ambient().idleSeconds;
       if (ambient) {
@@ -407,7 +418,7 @@ export function createMonumentStage<S extends Record<string, number>>(host: Stag
         dust?.setTime(time);
       }
       placeCamera();
-      return storyMoving || orbitMoving || stateMoving || zoomMoving || modelMoving || ambient;
+      return storyMoving || orbitMoving || stateMoving || zoomMoving || modelMoving || swayMoving || ambient;
     },
 
     resize(nextAspect) {
