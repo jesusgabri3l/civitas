@@ -6,7 +6,7 @@ import { VIEWS } from './rioStates';
 
 /**
  * Rio de Janeiro: Christ the Redeemer as a plaster maquette at blue hour (docs/ART-DIRECTION.md, docs/briefs/christ-the-redeemer.md).
- * Identity: night-of-Lent ground, quaresmeira purple accent, clouds at the foot of the pedestal. Everything the stage needs is here: the
+ * Identity: flag-globe blue ground, canarinho yellow accent, clouds at the foot of the pedestal. Everything the stage needs is here: the
  * scene, the measures and colors of the model, and the camera. Measures in meters (Santuário, IPHAN, Landowski). Model axes: the statue
  * faces +z, her right hand is on -x; `y = 0` is the top of the exhibit pedestal, the monument pedestal goes from 0 to 8 and the sole of the statue stands on 8.
  */
@@ -70,12 +70,12 @@ export const RIO_ENV: MonumentEnvironment = {
   backdrop: colorNumber(meta.theme.ground),
   floorY: BASE_Y - EXHIBIT_HEIGHT,
   fog: { near: 200, far: 560 },
-  floor: { color: 0x120a0f, roughness: 0.7 },
+  floor: { color: 0x060f24, roughness: 0.7 },
   pedestal: { width: 76, depth: 56, height: EXHIBIT_HEIGHT, color: 0x84807c, bevel: 0.2 },
   // Blue hour: a cold, neutral overhead spot, and a warm fill from below (the city under the clouds).
   spot: { position: [-34, 130, 70], target: [0, 24, 0], angle: 20, penumbra: 0.9, intensity: 2.8, color: 0xe6ecf6, softness: 3, decay: 2, cookie: true },
   beam: { angle: 11, opacity: 0.04, color: 0xdfe6f2 },
-  fill: { sky: 0xd4d0e0, ground: 0x7a4a46, intensity: 0.55 },
+  fill: { sky: 0xd0d8e6, ground: 0x4a5a78, intensity: 0.55 },
   rim: { color: 0x90a8cc, intensity: 0.3, position: [60, 80, -130] },
   contact: { opacity: 0.4, width: 18, depth: 18 },
   dust: { color: 0xe8e4f0, baseAlpha: 0.5, size: 1.4 },
@@ -83,7 +83,7 @@ export const RIO_ENV: MonumentEnvironment = {
   shadowFar: 340,
   bias: -0.0003,
   normalBias: 0.12,
-  look: { exposure: 1.05, aoStrength: 0.6, aoRadius: 3, grain: 0.015, warmth: 0.02, vignette: 0.3, filmic: 0.2, outline: 0.55, outlineWidth: 1, outlineColor: 0x1a0f15 },
+  look: { exposure: 1.05, aoStrength: 0.6, aoRadius: 3, grain: 0.015, warmth: 0.02, vignette: 0.3, filmic: 0.2, outline: 0.55, outlineWidth: 1, outlineColor: 0x0b1430 },
   framingX: 0.22,
 };
 
@@ -113,8 +113,8 @@ export const MOSAIC = { tile: 0.9 } as const;
 /** Lightning (white light, never a neon color) and the lightning rods (drawn as fine lines in the color of the text). */
 export const STRIKE = { light: 0xede7da, rods: 0xede7da, width: 0.16 } as const;
 
-/** Clouds at the foot of the pedestal (air, on the sky layer, never a texture): warm underside from the city, melting into the ground above. */
-export const CLOUDS = { color: 0x8c6560, low: { y: 1.8, size: 170, opacity: 0.55 }, high: { y: 3.6, size: 150, opacity: 0.35 } } as const;
+/** Clouds at the foot of the pedestal (air, on the sky layer, never a texture): cool underside, melting into the ground above. */
+export const CLOUDS = { color: 0x5f7396, low: { y: 1.8, size: 170, opacity: 0.55 }, high: { y: 3.6, size: 150, opacity: 0.35 } } as const;
 
 export { REST, WARM_UP, stateFor, finalStateFor, type ChristState } from './rioStates';
 

@@ -1,8 +1,8 @@
 import type { CityMeta } from '../types';
 
 /**
- * Rio de Janeiro: the night of Lent (quaresma) and the purple of the quaresmeira tree. Poiret One, the thin art deco of the plaster
- * drawings of Landowski's workshop. Identity A of docs/briefs/christ-the-redeemer.md.
+ * Rio de Janeiro: the flag of Brazil, canarinho yellow on the blue of its globe. Gabarito, the round geometric of the carioca Naipe Foundry
+ * (football-shirt lettering, simplified forms like the art deco of the statue). Identity A of docs/briefs/christ-the-redeemer.md, revised 2026-12-01.
  * SEO (phase C) done 2026-11-28; share image: the lightning (chapter 5).
  */
 export const meta = {
@@ -35,12 +35,12 @@ export const meta = {
     date: '1931',
   },
   theme: {
-    ground: '#1F1119',
-    accent: '#A97BDD',
-    // A single accent value (5.7:1 on the ground, already above 4.5:1 for small text).
-    accentStrong: '#A97BDD',
-    fontDisplay: "'Poiret One', 'Cormorant Garamond', Georgia, 'Times New Roman', serif",
+    ground: '#0A1838',
+    accent: '#FFD500',
+    // Flag: canarinho on the globe blue. A single accent value (12.3:1 on the ground, already above 4.5:1 for small text).
+    accentStrong: '#FFD500',
+    fontDisplay: "'Gabarito', system-ui, sans-serif",
     fontBody: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
-    displayWeight: 400,
+    displayWeight: 600,
   },
 } as const satisfies CityMeta;
