@@ -5,6 +5,8 @@ import type { Lang } from './lang';
 const en = {
   skipToContent: 'Skip to content',
   monumentsListName: 'Civitas monuments',
+  /** Before the creator's name (index panel, end of each monument). */
+  madeBy: 'Made by',
   /** Accessible name of the language selector. */
   language: 'Language',
   brand: { label: 'Civitas, back to the globe', tagline: 'Atlas of monuments' },
@@ -77,6 +79,7 @@ export type Ui = typeof en;
 const es: Ui = {
   skipToContent: 'Saltar al contenido',
   monumentsListName: 'Monumentos de Civitas',
+  madeBy: 'Hecho por',
   language: 'Idioma',
   brand: { label: 'Civitas, volver al globo', tagline: 'Atlas de monumentos' },
   headline: { lines: ['Cada monumento', 'cuenta una historia.'], subtitle: 'Gira el globo. Elige un monumento.' },

@@ -9,6 +9,7 @@ import { navigate } from '../state/router';
 import { track } from '../state/track';
 import TheOverlaySuggest from './TheOverlaySuggest.vue';
 import { useUi } from './useUi';
+import { AUTHOR } from '../data/author';
 
 /**
  * The monument index: a way into every monument without spinning the globe. Button top right, side panel with
@@ -225,6 +226,9 @@ onBeforeUnmount(() => {
             <button type="button" class="the-overlay-index__empty-clear" @click="suggesting = true">{{ text.index.suggest }}</button>
           </div>
 
+          <p class="the-overlay-index__byline">
+            {{ text.madeBy }} <a :href="AUTHOR.url" target="_blank" rel="noopener">{{ AUTHOR.name }}</a>
+          </p>
         </template>
 
         <TheOverlaySuggest v-else :can-go-back="!suggestOnly" @back="suggesting = false" @close="close" />

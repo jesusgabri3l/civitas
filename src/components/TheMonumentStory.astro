@@ -2,6 +2,7 @@
 import type { MonumentStory } from '../cities/types';
 import { LANGS, LANG_NAMES, langFrom, withLang } from '../i18n/lang';
 import { ui } from '../i18n/ui';
+import { AUTHOR } from '../data/author';
 
 interface Props {
   story: MonumentStory;
@@ -197,6 +198,11 @@ const crownRays = [-72, -48, -24, 0, 24, 48, 72]
             <a class="monument-chapter__cta" href={globeHref}>{text.backToGlobe}</a>
             <a class="monument-chapter__hint" href={`#chapter-${hero.id}`} data-scroll-to="0">{text.backToTop}</a>
           </div>
+        )}
+        {index === chapters.length - 1 && (
+          <p class="monument-chapter__byline">
+            {ui[lang].madeBy} <a href={AUTHOR.url} target="_blank" rel="noopener">{AUTHOR.name}</a>
+          </p>
         )}
       </div>
     </section>

@@ -2,8 +2,10 @@ import { citiesFor } from './index';
 import type { CityMeta, PageMeta } from './types';
 import { ui } from '../i18n/ui';
 import type { Lang } from '../i18n/lang';
+import { AUTHOR } from '../data/author';
 
 const SITE_NAME = 'Civitas';
+const PERSON = { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, sameAs: AUTHOR.sameAs };
 
 /** Structured data of the hub: the site and the list of its monuments (from the registry, so a new city joins on its own). `home` comes localized. */
 export function websiteJsonLd(site: URL, home: PageMeta, lang: Lang) {
@@ -15,6 +17,8 @@ export function websiteJsonLd(site: URL, home: PageMeta, lang: Lang) {
       url: new URL(home.path, site).href,
       description: home.description,
       inLanguage: lang,
+      author: PERSON,
+      creator: PERSON,
     },
     {
       '@context': 'https://schema.org',
@@ -45,6 +49,14 @@ export function cityJsonLd(site: URL, home: PageMeta, city: CityMeta, lang: Lang
       image: new URL(city.ogImage, site).href,
       geo: { '@type': 'GeoCoordinates', latitude: city.coordinates.lat, longitude: city.coordinates.lon },
       address: { '@type': 'PostalAddress', addressLocality: city.name, addressCountry: city.country },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: city.title,
+      url,
+      inLanguage: lang,
+      author: PERSON,
     },
     {
       '@context': 'https://schema.org',

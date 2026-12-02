@@ -347,6 +347,21 @@ $brand-line: 1.04 * 0.5; // same as overlay-brand: the trigger lines up with the
     letter-spacing: 0.2em;
   }
 
+  &__byline {
+    @include label-mono;
+    margin: 0;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba($color-text, 0.12);
+    color: $color-text-muted;
+    font-size: 0.625rem;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
   &__list {
     flex: 1;
     margin: 0;
