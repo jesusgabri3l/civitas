@@ -1,0 +1,9 @@
+/* Alkalami Arabic cut to the name of the title and the museum label (جامع جينيه · الجامع الكبير في جينيه): 7 KB instead of the full face. Rebuild it with fonttools if the name changes. */
+@font-face {
+  font-family: 'Alkalami';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./alkalami-arabic-name.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF;
+}

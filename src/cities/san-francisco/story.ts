@@ -15,7 +15,7 @@ export const story: MonumentStory = {
     year: 'Prologue',
     name: 'The maquette',
     kicker: 'SAN FRANCISCO · 1933–1937',
-    title: 'Golden Gate Bridge',
+    title: 'GOLDEN GATE BRIDGE',
     titleLang: 'en',
     subtitle: 'A bridge across the Golden Gate strait',
     paragraphs: ['The Navy wanted it striped black and yellow. It got its color from the primer instead. Watch it rise from the strait, cable by cable.'],

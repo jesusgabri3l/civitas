@@ -1,7 +1,8 @@
 import type { CityMeta } from '../types';
 
 /**
- * Giza: desert night ocre, Egyptian blue. Rokkitt follows the geometric slab serifs that the nineteenth century called "Egyptian".
+ * Giza: desert night ocre, Sinai turquoise. The title is written in hieroglyphs (Noto Sans Egyptian Hieroglyphs, cut to its signs); Rokkitt, the
+ * geometric slab serifs that the nineteenth century called "Egyptian", stays for the Latin chapter titles.
  */
 export const meta = {
   id: 'giza',
@@ -34,9 +35,9 @@ export const meta = {
   },
   theme: {
     ground: '#241a0c',
-    accent: '#5b8fd9',
-    accentStrong: '#5b8fd9',
-    fontDisplay: "'Rokkitt', 'Rockwell', 'Roboto Slab', Georgia, serif",
+    accent: '#4fa3a8',
+    accentStrong: '#4fa3a8',
+    fontDisplay: "'Rokkitt', 'Noto Sans Egyptian Hieroglyphs', 'Rockwell', 'Roboto Slab', Georgia, serif",
     fontBody: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
     displayWeight: 600,
   },

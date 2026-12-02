@@ -1,8 +1,8 @@
 import type { CityMeta } from '../types';
 
 /**
- * San Francisco: evening fog gray, International Orange. Jost follows the geometry of Futura (1927), the letter of the decade of the
- * bridge. `accent` is the lifted orange (`accentStrong` of the brief): the page uses it for lines, CTA and timeline, and the maquette
+ * San Francisco: evening fog gray, International Orange. League Gothic (Alternate Gothic, 1903) is the condensed American gothic of the
+ * newspapers and posters of the decade of the bridge; the hero title is set in capitals. `accent` is the lifted orange (`accentStrong` of the brief): the page uses it for lines, CTA and timeline, and the maquette
  * paints its own oranges in `stage/sanFranciscoConfig.ts` (International Orange `#C0362C` is only 2.9:1 on this ground).
  */
 export const meta = {
@@ -38,8 +38,8 @@ export const meta = {
     ground: '#232220',
     accent: '#f26a3a',
     accentStrong: '#f26a3a',
-    fontDisplay: "'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif",
+    fontDisplay: "'League Gothic', 'Impact', 'Arial Narrow', sans-serif",
     fontBody: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
-    displayWeight: 500,
+    displayWeight: 400,
   },
 } as const satisfies CityMeta;

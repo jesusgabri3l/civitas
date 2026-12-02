@@ -13,6 +13,8 @@ interface Props {
 const { story } = Astro.props;
 const { hero, chapters, label } = story;
 const all = [hero, ...chapters];
+// Arabic and Urdu titles are written right to left, but the page keeps them aligned to the left with the kicker (see `&__display[dir='rtl']`).
+const RTL_LANGS = ['ar', 'ur'];
 const lang = langFrom(Astro.currentLocale);
 const text = ui[lang].story;
 const globeHref = withLang(lang, '/');
@@ -48,7 +50,7 @@ const crownRays = [-72, -48, -24, 0, 24, 48, 72]
 <section class="monument-chapter monument-chapter--hero" id={`chapter-${hero.id}`} data-story aria-labelledby="story-hero-title">
   <div class="monument-chapter__body">
     <p class="monument-chapter__kicker">{hero.kicker}</p>
-    <h2 class="monument-chapter__display" id="story-hero-title" lang={hero.titleLang}>{hero.title}</h2>
+    <h2 class="monument-chapter__display" id="story-hero-title" lang={hero.titleLang} dir={hero.titleLang && RTL_LANGS.includes(hero.titleLang) ? 'rtl' : undefined}>{hero.title}</h2>
     <svg class="monument-chapter__motif" viewBox="0 0 360 14" aria-hidden="true" focusable="false">
       {story.motif === 'greek-key' && (
         <>
@@ -95,6 +97,13 @@ const crownRays = [-72, -48, -24, 0, 24, 48, 72]
           <path d="M0 7 H360" />
           <path d="M156 7 C156 3.5 168 1.5 180 0.5 C192 1.5 204 3.5 204 7" />
           <path class="monument-chapter__motif-soft" d="M156 7 C156 10.5 168 12.5 180 13.5 C192 12.5 204 10.5 204 7" />
+        </>
+      )}
+      {story.motif === 'double-eave' && (
+        <>
+          <path d="M0 13.5 H360" />
+          <path d="M96 5 C132 12 160 12.5 180 12.5 C200 12.5 228 12 264 5" />
+          <path d="M132 1.5 C152 6 168 6.5 180 6.5 C192 6.5 208 6 228 1.5" />
         </>
       )}
       {story.motif === 'courses' && (

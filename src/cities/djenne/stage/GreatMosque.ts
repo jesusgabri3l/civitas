@@ -1,9 +1,27 @@
-import { BoxGeometry, Color, CylinderGeometry, Euler, Group, InstancedMesh, Matrix4, Mesh, Quaternion, ShaderMaterial, Sphere, SphereGeometry, Vector3, type BufferGeometry, type Raycaster } from 'three';
+import { AdditiveBlending, BoxGeometry, Color, CylinderGeometry, Euler, Group, InstancedMesh, Matrix4, Mesh, PlaneGeometry, Quaternion, ShaderMaterial, Sphere, SphereGeometry, Vector3, type BufferGeometry, type Raycaster } from 'three';
 import { SKY_LAYER } from '../../../engine/render/LookPipeline';
 import { createRandom } from '../../../engine/utils/random';
 import { yieldToMain } from '../../../engine/utils/yieldToMain';
 import { applyExploreFocus, createToonPlaster, type MonumentModel } from '../../../engine/stages/shared/monument';
-import { COLORS, DJENNE_ENV, MOSQUE, MUD, PEDESTAL_WIDTH, REST, SCALE, SEED, TOP, type DjenneState } from './djenneConfig';
+import { COLORS, DJENNE_ENV, HAZE, MOSQUE, MUD, PEDESTAL_WIDTH, REST, SCALE, SEED, TOP, type DjenneState } from './djenneConfig';
+
+/** Sheet of haze computed per pixel (no texture: iOS Safari tinted canvas textures with color speckles). */
+function createHazeMaterial() {
+  return new ShaderMaterial({
+    uniforms: { uColor: { value: new Color(HAZE.color) }, uOpacity: { value: HAZE.opacity } },
+    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `
+      uniform vec3 uColor; uniform float uOpacity; varying vec2 vUv;
+      void main() {
+        float d = min(length(vUv - 0.5) * 2.0, 1.0);
+        gl_FragColor = vec4(uColor, (1.0 - d) * (1.0 - d) * uOpacity);
+      }`,
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
+    fog: false,
+  });
+}
 
 /** The flood: how high it stops (m, about half the platform), its colors and how fast it moves. */
 const FLOOD = { depth: 1.4, deep: 0x1c3640, shallow: 0x3b6672, sky: 0xaab8b2, glint: 0xffeccc, foam: 0xd9d3c2, speed: 1 } as const;
@@ -189,6 +207,7 @@ export class GreatMosque implements MonumentModel<DjenneState> {
   private highlight: MosquePart | null = null;
   private matricesPlaced = false;
   private readonly water: Mesh<BoxGeometry, ShaderMaterial>;
+  private readonly haze: Mesh<PlaneGeometry, ShaderMaterial>;
   private waterTime = 0;
 
   private constructor() {
@@ -202,6 +221,11 @@ export class GreatMosque implements MonumentModel<DjenneState> {
     this.water.frustumCulled = false;
     this.water.visible = false;
     this.root.add(this.water);
+    this.haze = new Mesh(new PlaneGeometry(HAZE.size, HAZE.size).rotateX(-Math.PI / 2), createHazeMaterial());
+    this.haze.position.y = HAZE.y;
+    this.haze.layers.set(SKY_LAYER);
+    this.haze.frustumCulled = false;
+    this.root.add(this.haze);
   }
 
   /** Builds in slices (body, then the crest, then toron), handing the main thread back between them. */
@@ -557,6 +581,8 @@ export class GreatMosque implements MonumentModel<DjenneState> {
     this.mud.dispose();
     this.water.geometry.dispose();
     this.water.material.dispose();
+    this.haze.geometry.dispose();
+    this.haze.material.dispose();
     this.water.removeFromParent();
     this.root.removeFromParent();
   }

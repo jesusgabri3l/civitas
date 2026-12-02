@@ -1,8 +1,8 @@
 import type { CityMeta } from '../types';
 
 /**
- * Rio de Janeiro: the flag of Brazil, canarinho yellow on the blue of its globe. Gabarito, the round geometric of the carioca Naipe Foundry
- * (football-shirt lettering, simplified forms like the art deco of the statue). Identity A of docs/briefs/christ-the-redeemer.md, revised 2026-12-01.
+ * Rio de Janeiro: the flag of Brazil, canarinho yellow on the blue of its globe. Federo, an art deco face of the 1920s: the Christ (1931) is the great
+ * art deco statue of the world. Identity A of docs/briefs/christ-the-redeemer.md, revised 2026-12-01.
  * SEO (phase C) done 2026-11-28; share image: the lightning (chapter 5).
  */
 export const meta = {
@@ -39,8 +39,8 @@ export const meta = {
     accent: '#FFD500',
     // Flag: canarinho on the globe blue. A single accent value (12.3:1 on the ground, already above 4.5:1 for small text).
     accentStrong: '#FFD500',
-    fontDisplay: "'Gabarito', system-ui, sans-serif",
+    fontDisplay: "'Federo', system-ui, sans-serif",
     fontBody: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
-    displayWeight: 600,
+    displayWeight: 400,
   },
 } as const satisfies CityMeta;

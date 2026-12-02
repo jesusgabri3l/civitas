@@ -1,8 +1,8 @@
 import type { CityMeta } from '../types';
 
 /**
- * Taj Mahal: a garden at night (deep green), marigold. Gulzar is a nastaliq face, the script of the Mughal court and of Urdu; the
- * Latin title uses its Latin glyphs and the Urdu name goes in the museum label. The maquette is white marble in the normal plaster
+ * Taj Mahal: a garden at night (deep green), marigold. Gulzar is a nastaliq face, the script of the Mughal court and of Urdu; the title is the Urdu
+ * name and the Latin glyphs stay for the chapter titles. The maquette is white marble in the normal plaster
  * (docs/briefs/taj-mahal.md).
  */
 export const meta = {

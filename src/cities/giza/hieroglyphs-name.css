@@ -1,0 +1,9 @@
+/* Noto Sans Egyptian Hieroglyphs cut to the four signs of the title (𓈌𓐍𓅱𓆑𓅱): 4 KB instead of 390 KB. Rebuild it with fonttools if the name changes. Weight range so the city's 600 does not fake a bold. */
+@font-face {
+  font-family: 'Noto Sans Egyptian Hieroglyphs';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./hieroglyphs-name.woff2) format('woff2');
+  unicode-range: U+13000-1342F;
+}

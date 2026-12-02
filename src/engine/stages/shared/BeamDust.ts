@@ -4,6 +4,7 @@ import { createRandom } from '../../utils/random';
 
 const VERTEX = /* glsl */ `
   uniform float uTime;
+  uniform float uFall;
   uniform float uSize;
   uniform float uPixelRatio;
   uniform vec3 uSunDirection;
@@ -20,7 +21,10 @@ const VERTEX = /* glsl */ `
       sin(uTime * (0.04 + aSeed.y * 0.06) + aSeed.z * 40.0) * 0.6,
       cos(uTime * (0.05 + aSeed.z * 0.08) + aSeed.x * 40.0)
     ) * (2.0 + aSeed.x * 4.0);
-    vec3 moved = position + drift;
+    // Snow: with a fall speed the motes sink and wrap from the bottom of their box (30 m) back to the top.
+    vec3 start = position;
+    if (uFall > 0.0) start.y = 1.0 + mod(position.y - 1.0 - uTime * uFall * (0.6 + aSeed.z * 0.8), 30.0);
+    vec3 moved = start + drift;
     vec4 view = modelViewMatrix * vec4(moved, 1.0);
     gl_Position = projectionMatrix * view;
     gl_PointSize = clamp(uSize * uPixelRatio * (70.0 / -view.z), 1.0, 22.0 * uPixelRatio);
@@ -65,6 +69,8 @@ export interface DustStyle {
   /** Share of the glow they keep when the camera looks away from the sun (0..1). */
   baseAlpha?: number;
   size?: number;
+  /** Meters per second the motes sink (snow); 0 or absent: they only drift. */
+  fall?: number;
   /** Overhead lamp: motes only glow inside its cone (positions in meters, `angle` is the half-angle in degrees). */
   cone?: { apex: [number, number, number]; target: [number, number, number]; angle: number };
 }
@@ -74,7 +80,7 @@ export class BeamDust {
 
   /** `style.normal`: dust seen against a light flat background. Additive light would vanish there, so the motes are drawn normally. */
   constructor(count: number, sunDirection: Vector3, seed: number, style: DustStyle = {}) {
-    const { color = 0xffd9a3, normal = false, baseAlpha = 0.1, size = 2.4, cone } = style;
+    const { color = 0xffd9a3, normal = false, baseAlpha = 0.1, size = 2.4, cone, fall = 0 } = style;
     const apex = new Vector3(...(cone?.apex ?? [0, 0, 0]));
     const axis = new Vector3(...(cone?.target ?? [0, -1, 0])).sub(apex).normalize();
     const random = createRandom(seed);
@@ -95,6 +101,7 @@ export class BeamDust {
       fragmentShader: FRAGMENT,
       uniforms: {
         uTime: { value: 0 },
+        uFall: { value: fall },
         uSize: { value: size },
         uBaseAlpha: { value: baseAlpha },
         uPixelRatio: { value: 1 },

@@ -14,7 +14,7 @@ export const story: MonumentStory = {
     year: 'Prólogo',
     name: 'La maqueta',
     kicker: 'SAN FRANCISCO · 1933–1937',
-    title: 'Golden Gate Bridge',
+    title: 'GOLDEN GATE BRIDGE',
     titleLang: 'en',
     subtitle: 'Un puente sobre el estrecho del Golden Gate',
     paragraphs: ['La Marina lo quería a rayas negras y amarillas. El color le llegó de la imprimación. Míralo levantarse del estrecho, cable por cable.'],

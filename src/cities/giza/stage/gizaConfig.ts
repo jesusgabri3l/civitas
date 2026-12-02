@@ -5,7 +5,7 @@ import type { CameraKey, CameraTrack } from '../../../engine/stages/shared/Story
 
 /**
  * Giza: the Great Pyramid as a plaster maquette at dawn (docs/ART-DIRECTION.md, docs/briefs/giza.md). Identity: desert-night ocre
- * ground, Egyptian blue. Everything the stage needs is here.
+ * ground, Sinai turquoise. Everything the stage needs is here.
  *
  * Model axes: x = east, -z = north, `y = 0` is the base, on top of the pedestal. The model is built in real meters and its root is
  * scaled by `SCALE`; the environment and the camera are in scene units (meters x `SCALE`).
@@ -104,7 +104,8 @@ export const COLORS = {
   plaster: 0xffffff,
   stoneDark: 0xcfc9bb,
   stoneMid: 0xdcd6c8,
-  accent: colorNumber(meta.theme.accent),
+  /** The text accent (`meta.theme.accent`) is too close in luminosity to the plaster: the maquette takes the deeper turquoise (docs/briefs/tipografias-y-china-v2.md §7.1). */
+  accent: 0x2e7c80,
   sand: 0xd9c49a,
 } as const;
 

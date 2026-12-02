@@ -227,6 +227,27 @@
     font-weight: var(--city-display-weight, 400);
     letter-spacing: 0.02em;
     line-height: 0.95;
+
+    // Right-to-left scripts (Arabic, Urdu) keep the left edge of the page with the kicker and the text.
+    &[dir='rtl'] {
+      text-align: left;
+    }
+
+    // Nastaliq is tall and falls in a diagonal; hieroglyphs are tall signs: both need leading so the strokes are not cut.
+    &[lang='ur'] {
+      line-height: 1.7;
+    }
+
+    &[lang='egy'] {
+      line-height: 1.3;
+      letter-spacing: 0.12em;
+    }
+
+    // Three brush glyphs read smaller than a Latin word of the same size.
+    &[lang='zh'] {
+      font-size: calc(var(--size-display) * 1.15);
+      letter-spacing: 0.04em;
+    }
   }
 
   &__motif {

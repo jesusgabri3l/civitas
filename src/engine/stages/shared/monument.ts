@@ -62,7 +62,7 @@ export interface MonumentEnvironment {
   rim: { color: number; intensity: number; position: [number, number, number] } | null;
   contact: { opacity: number; width: number; depth: number } | null;
   /** Dust in the beam. */
-  dust: { color: number; baseAlpha: number; size: number } | null;
+  dust: { color: number; baseAlpha: number; size: number; fall?: number } | null;
   shadows: boolean;
   /** Far plane of the spot's shadow camera in meters (default 400): a tall monument needs the lamp further away. */
   shadowFar?: number;
