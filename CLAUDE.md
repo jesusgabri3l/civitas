@@ -13,7 +13,7 @@ maqueta con el scroll.
 
 Astro 5 (estático + adaptador Vercel para `/api/suggest`) · TypeScript · Three · GSAP · Sass (7-1) · nanostores · isla Vue para el overlay del hub.
 
-- `npm run dev`, `npm run check`, `npm test`, `npm run build`, `npm run preview`.
+- `npm run dev`, `npm run check`, `npm test`, `npm run build` (`npm run preview` no sirve con el adaptador de Vercel).
 - Imágenes OG: `npm run build && npm run og && npm run build` (el momento de cada ciudad está en `MOMENTS` de `scripts/build-og.mjs`).
 
 ## Convenciones

@@ -17,6 +17,8 @@ Spin a globe, pick a monument and scroll through its history while its scale mod
 
 A visual wiki of world monuments. The home page is a 3D globe: click a landmark and the camera flies down into its page, where the monument is a **museum maquette under a single spotlight** and its story (quarry, construction, disasters, restorations) plays out as you scroll. At the end, **Explore** lets you orbit the model, switch historical views and open a card for each piece. In English and Spanish.
 
+**10 monuments:** the Parthenon, the Colosseum, the Eiffel Tower, the Statue of Liberty, the Golden Gate Bridge, the Great Pyramid of Giza, Christ the Redeemer, the Great Mosque of Djenné, the Taj Mahal and the Forbidden City.
+
 <table>
   <tr>
     <td align="center" width="25%"><img src="docs/screenshots/mobile-hub-v2.jpg" alt="Hub on a phone: the globe with Paris, Rome and Athens hotspots" width="100%" /><br /><sub>The globe</sub></td>
@@ -30,16 +32,17 @@ A visual wiki of world monuments. The home page is a 3D globe: click a landmark 
 
 **Astro 5** (static + one serverless route) · **Three.js** with a custom render pipeline · **GSAP** ScrollTrigger · **Vue 3** island + nanostores · Sass · TypeScript · Vitest + Playwright · Umami · Vercel. Architecture: [docs/STATUS.md](docs/STATUS.md#arquitectura) *(Spanish)*.
 
-- **Every model is code.** No imported meshes: Three.js primitives with real proportions and `InstancedMesh` for anything repeated, within a budget of ~10–20 draw calls per model.
+- **Models in code.** Three.js primitives with real proportions and `InstancedMesh` for anything repeated, within a draw-call budget per model. Four sculpted figures (Liberty, Christ the Redeemer, the Taj Mahal and the Forbidden City hall) are CC BY models from Sketchfab, compressed with meshopt and credited in Explore. Everything around them (pedestals, scaffolding, effects) is still code.
 - **One look for everything.** A G-buffer for ambient occlusion and ink outlines, then a plaster pass with grain and vignette.
 - **Scroll drives the story.** Each chapter maps to a camera pose and a model state, so scrolling takes the monument apart and puts it back together.
 - **Monuments load before you click.** Hovering a city starts loading it; scenes follow `load → warm → activate → sleep → dispose`, with shaders compiled off screen and GPU memory released on exit.
+- **Heavy work off the main thread.** Slicing the imported figures runs in Web Workers, and procedural textures and scene builds are split into short tasks so the page stays responsive while a monument loads.
 - **Render on demand** with static shadows, and an **adaptive quality governor** that drops or raises the tier from real frame times.
 - **Built for phones.** Tested on an iPhone 15 in Low Power Mode, `100lvh` canvas so the iOS toolbar never shifts the hotspots, and without WebGL the story still reads as text.
 
 ### Measured
 
-Live site, Chrome on Intel integrated graphics, 1440 × 900, cold cache, median of 3 runs; *CPU 4×* stands in for a mid-range phone.
+Live site, Chrome on Intel integrated graphics, 1440 × 900, cold cache, median of 3 runs; *CPU 4×* stands in for a mid-range phone. Measured with the first three monuments.
 
 | Page | Ready | FPS | Ready (CPU 4×) | FPS (CPU 4×) | Draw calls / frame |
 | :-- | --: | --: | --: | --: | --: |
@@ -87,6 +90,8 @@ The fix is not aimed at the test. The engine already read the WebGL renderer nam
 
 What is left of the blocking time is the one-off cost of creating the WebGL context and compiling the shaders.
 
+**With all 10 monuments (December 2, 2026):** home 76 on mobile, monument pages 68–69 on mobile and 67–73 on desktop, LCP 0.9 s, CLS 0, and 100 in Accessibility, Best Practices and SEO. On monument pages the lab blocking time comes from the same missing GPU: the hero keeps the maquette gently moving, and each software-rendered frame counts as a long task. On a phone with a GPU those frames take milliseconds.
+
 ## Also inside
 
 - **Suggest a monument:** one serverless function verifies Cloudflare Turnstile and appends to a Google Sheet, signing the service-account JWT with Web Crypto (no `googleapis`).
@@ -103,8 +108,7 @@ npm install
 npm run dev       # local server at http://localhost:4321
 npm run check     # astro check (types)
 npm test          # vitest
-npm run build     # builds the site into ./dist/
-npm run preview   # serves the build locally
+npm run build     # builds the site (Vercel output in ./.vercel/output/)
 ```
 
 Only **Suggest a monument** needs config: copy `.env.example` to `.env.local` ([Turnstile test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) work on `localhost`). Also: `npm run og`, `npm run build:globe-data`.
