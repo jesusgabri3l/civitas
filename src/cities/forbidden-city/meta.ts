@@ -1,7 +1,7 @@
 import type { CityMeta } from '../types';
 
 /**
- * Forbidden City: lacquer night (the red of the walls when it gets dark), jade (docs/briefs/tipografias-y-china-v2.md, ambiente A).
+ * Forbidden City: lacquer night (the red of the walls when it gets dark), jade (docs/briefs/forbidden-city.md, v2).
  * The title is the Chinese name in Ma Shan Zheng (kaishu, the script of the plaques of the halls); Noto Serif TC Latin stays for the chapter
  * titles. The maquette is painted in the muted real colors of the palace in `stage/forbiddenCityConfig.ts` with the common ink and toon.
  * SEO (2026-12-02): description led by "built without nails" (gap in en and es), the roof beasts second; OG on the dougong coming apart.

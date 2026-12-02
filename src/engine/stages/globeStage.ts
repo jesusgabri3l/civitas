@@ -530,8 +530,10 @@ export function createStage(host: StageHost): Stage {
       look.exposure = DEFAULT_PLASTER.exposure;
       spinElapsed = SPIN_SECONDS;
       dollyElapsed = DOLLY_SECONDS;
-      raisedLinear = raiseTarget = 0;
-      zoomScale = zoomScaleTarget = 1;
+      // Same zoom as the first arrival (one wheel notch in from the whole globe), not the close-up the visitor left with.
+      raisedLinear = raiseTarget = 1 - START_WHEEL_NOTCH * WHEEL_RAISE_PER_PIXEL;
+      zoomScale = zoomScaleTarget = startZoomScale();
+      zoomTouched = false;
       yaw = toYaw;
       tilt = Math.min(MAX_TILT, Math.max(MIN_TILT, toTilt));
       markerOpacity = 1;

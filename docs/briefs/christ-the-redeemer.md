@@ -277,7 +277,7 @@ Pasos (siguen el camino de `liberty.glb`):
    se exportan como un atributo por vértice (o se calculan en carga por cajas, como hace `libertyFigure.ts`).
 7. **Exportar**: `public/models/christ.glb` con compresión meshopt (el `MeshoptDecoder` ya se usa en NY); objetivo ≤ 400 KB
    (la Libertad pesa 222 KB).
-8. **Comprobar**: un script como `scripts/check-liberty-glb.mjs` que falle si faltan normales, regiones o la altura de 30 m.
+8. **Comprobar**: un script que falle si faltan normales, regiones o la altura de 30 m.
 9. **Crédito CC BY 4.0** visible al pie de Explore, en los dos idiomas, con enlace al modelo y a la licencia, y anotado en §7:
    - en: "Statue model: McKinneyPublicLibrary (Sketchfab), CC BY 4.0"
    - es: "Modelo de la estatua: McKinneyPublicLibrary (Sketchfab), CC BY 4.0"

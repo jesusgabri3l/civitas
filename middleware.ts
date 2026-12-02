@@ -1,4 +1,4 @@
-// Vercel Routing Middleware (runs only on `/`): sends Spanish-speaking visitors to `/es`. Plan: docs/i18n-plan.md §4.
+// Vercel Routing Middleware (runs only on `/`): sends Spanish-speaking visitors to `/es`. Decisions: docs/STATUS.md.
 // The cookie `lang` (set by the selector) always wins; without it the visitor's country decides. 307, never 301: the answer changes per visitor.
 export const config = { matcher: '/' };
 

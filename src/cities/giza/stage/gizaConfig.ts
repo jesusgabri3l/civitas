@@ -106,7 +106,7 @@ export const COLORS = {
   plaster: 0xffffff,
   stoneDark: 0xcfc9bb,
   stoneMid: 0xdcd6c8,
-  /** The text accent (`meta.theme.accent`) is too close in luminosity to the plaster: the maquette takes the deeper turquoise (docs/briefs/tipografias-y-china-v2.md §7.1). */
+  /** The text accent (`meta.theme.accent`) is too close in luminosity to the plaster: the maquette takes the deeper turquoise. */
   accent: 0x2e7c80,
   sand: 0xd9c49a,
 } as const;

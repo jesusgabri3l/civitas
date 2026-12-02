@@ -1,5 +1,5 @@
 // The sculpted figure of the Statue of Liberty (public/models/liberty.glb): flattening it, sharing its triangles out into layers and measuring them for the section.
-// Pure math over arrays and `three` only (no project imports), so `scripts/check-liberty-glb.mjs` can run it in Node with no browser.
+// Pure math over arrays and `three` only (no project imports): it runs in Node with no browser.
 import { Matrix3, type BufferGeometry, type Matrix4, type Mesh, type Object3D } from 'three';
 
 /** Parts of the figure that can be lit by hand in Explore (`skin` is everything else); the order is the id stored per vertex. */

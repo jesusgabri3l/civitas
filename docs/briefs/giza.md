@@ -15,7 +15,7 @@ día fue un plano liso de caliza blanca (una sola cara, aristas limpias). La dif
 | Fuente de títulos (`@fontsource`, OFL, glifos) | **Rokkitt** 600 (`@fontsource/rokkitt`, OFL 1.1, latin + latin-ext: tildes y ñ) | **Amiri** 700 (`@fontsource/amiri`, OFL 1.1, árabe + latin + latin-ext) |
 | Título de la página | `Akhet Khufu` (subtítulo *The Great Pyramid of Giza*) | `الهرم الأكبر` |
 | Fondo (`ground`) · suelo | Noche del desierto `#241A0C` · `#1C1409` (L 1,1 %) | Granito de noche `#24131B` · `#1C0F15` (L 0,9 %) |
-| Acento · acento para texto (contraste medido sobre el fondo) | Azul egipcio `#5B8FD9` (5,3:1; un solo valor, sin `accentStrong`). **Cambiado el 2026-12-02 a turquesa del Sinaí `#4FA3A8` (5,8:1; maqueta `#2E7C80`): el azul parecía selección de editor 3D y repetía el azul de Djenné (tipografias-y-china-v2.md §7.1)** | Rosa de Asuán `#D98B7B` (6,7:1) |
+| Acento · acento para texto (contraste medido sobre el fondo) | Azul egipcio `#5B8FD9` (5,3:1; un solo valor, sin `accentStrong`). **Cambiado el 2026-12-02 a turquesa del Sinaí `#4FA3A8` (5,8:1; maqueta `#2E7C80`): el azul parecía selección de editor 3D y repetía el azul de Djenné** | Rosa de Asuán `#D98B7B` (6,7:1) |
 | Motivo | Nuevo: **hilada y revestimiento**, el perfil de la pirámide con una ladera escalonada y la otra lisa | Nuevo: **sección norte-sur**, el triángulo con el corredor descendente, la Gran Galería y la cámara del rey |
 | Luz y ambiente | Amanecer rasante desde el este, cálido y bajo: raspa las hiladas; arena fina suspendida a ras del pedestal | Noche; el foco se cierra como linterna; polvo denso de corredor |
 | Momento compartible | **El revestimiento vuelve**: las placas lisas cubren el núcleo escalonado de abajo arriba, se cierra la punta y la cara recibe la luz rasante | **La pirámide se abre**: corte norte-sur con la Gran Galería, la cámara del rey y sus cámaras de descarga; aparece el Gran Vacío de 2017 como contorno fantasma |
@@ -127,7 +127,7 @@ en el estado en que termina el anterior; el salto del prólogo al 1 (la pirámid
   - Interior (corredores, cámaras, Gran Galería, losas de granito de la cámara del rey y de las de descarga) → cajas instanciadas
     → 1 → `courses`, `section`
   - Cara del corte (el plano norte-sur por el eje de los corredores, con los corredores y cámaras como nichos; la cámara subterránea
-    va solo en el texto) → losa de celdas trapezoidales (ver giza-plan.md) → 1 → `section`
+    va solo en el texto) → losa de celdas trapezoidales → 1 → `section`
   - Bloques de las canteras (tres grupos) → caja instanciada → 1 → `quarries`
   - Escombro del revestimiento → la misma cuña instanciada → 1 → `strip`
   - Túnel de los ladrones → caja → 1 → `tunnel`

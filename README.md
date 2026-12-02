@@ -28,7 +28,7 @@ A visual wiki of world monuments. The home page is a 3D globe: click a landmark 
 
 ## How it's built
 
-**Astro 5** (static + one serverless route) · **Three.js** with a custom render pipeline · **GSAP** ScrollTrigger · **Vue 3** island + nanostores · Sass · TypeScript · Vitest + Playwright · Umami · Vercel. Architecture: [docs/PLAN.md](docs/PLAN.md#arquitectura) *(Spanish)*.
+**Astro 5** (static + one serverless route) · **Three.js** with a custom render pipeline · **GSAP** ScrollTrigger · **Vue 3** island + nanostores · Sass · TypeScript · Vitest + Playwright · Umami · Vercel. Architecture: [docs/STATUS.md](docs/STATUS.md#arquitectura) *(Spanish)*.
 
 - **Every model is code.** No imported meshes: Three.js primitives with real proportions and `InstancedMesh` for anything repeated, within a budget of ~10–20 draw calls per model.
 - **One look for everything.** A G-buffer for ambient occlusion and ink outlines, then a plaster pass with grain and vignette.
@@ -107,7 +107,7 @@ npm run build     # builds the site into ./dist/
 npm run preview   # serves the build locally
 ```
 
-Only **Suggest a monument** needs config: copy `.env.example` to `.env.local` ([Turnstile test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) work on `localhost`). Also: `npm run smoke`, `npm run og`, `npm run build:globe-data`.
+Only **Suggest a monument** needs config: copy `.env.example` to `.env.local` ([Turnstile test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) work on `localhost`). Also: `npm run og`, `npm run build:globe-data`.
 
 ## Author
 

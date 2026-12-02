@@ -5,7 +5,7 @@ import type { CameraKey, CameraTrack } from '../../../engine/stages/shared/Story
 
 /**
  * Forbidden City: the Hall of Supreme Harmony as a painted maquette on a clear winter night (docs/ART-DIRECTION.md,
- * docs/briefs/forbidden-city.md). Identity: lacquer night, jade (docs/briefs/tipografias-y-china-v2.md, ambiente A). Everything the stage needs is here.
+ * docs/briefs/forbidden-city.md). Identity: lacquer night, jade (v2 in the same brief). Everything the stage needs is here.
  *
  * Model axes: x = east, y = up, z = south (the front of the hall, with its stairs, faces +z; the axis of the palace runs along z and
  * the north, where the Pole Star is, is -z). The hall is centered at x = z = 0 and `y = 0` is the foot of the terrace, on the top of
@@ -87,7 +87,7 @@ export const PLASTER = {
 
 /** Painted colors (tones to measure on photos, brief §4) and the accent. */
 export const TINT = {
-  // Muted tones measured on a photo of the hall (brief tipografias-y-china-v2 §3): one warm family, nothing at full saturation; the accent is the only vivid color.
+  // Muted tones measured on a photo of the hall (forbidden-city brief, v2): one warm family, nothing at full saturation; the accent is the only vivid color.
   // Marble: worn cream, no longer the brightest thing on screen.
   marble: 0xd6c7af,
   marbleMid: 0xcbbda6,

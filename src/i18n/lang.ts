@@ -1,4 +1,4 @@
-/** Languages of the site: English at the root, Spanish under `/es` (slugs stay in English: `/es/rome`). Plan: docs/i18n-plan.md. */
+/** Languages of the site: English at the root, Spanish under `/es` (slugs stay in English: `/es/rome`). Decisions: docs/STATUS.md. */
 export const LANGS = ['en', 'es'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'en';

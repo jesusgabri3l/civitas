@@ -1,5 +1,5 @@
-// States of the maquette of the Statue of Liberty and the heights that tie the figure to the pedestal. Pure (no imports), so
-// `scripts/check-liberty-glb.mjs` can run it in Node. Re-exported by `newYorkConfig.ts`.
+// States of the maquette of the Statue of Liberty and the heights that tie the figure to the pedestal. Pure (no imports).
+// Re-exported by `newYorkConfig.ts`.
 
 /** Height of Fort Wood and of the top of Hunt's pedestal over the ground (m): where the figure stands with `pedestal` = 0 and 1. */
 export const FORT_HEIGHT = 5;

@@ -3,7 +3,7 @@
 Estado: `aprobado` (aprobación 2 el 2026-12-02)
 Aprobado por: Jesús (identidad A con el momento de B) · Fecha: 2026-12-02
 
-Enfoque aprobado el 2026-11-06 (`docs/monumentos-lanzamiento.md`): solo el eje central de verdad (Puerta del Meridiano y Salón de
+Enfoque aprobado el 2026-11-06: solo el eje central de verdad (Puerta del Meridiano y Salón de
 la Armonía Suprema sobre su terraza de mármol de tres niveles); el resto del complejo en bloques bajos que se disuelven en la niebla.
 
 ## 1. Identidad (ART-DIRECTION §4)
@@ -38,7 +38,7 @@ el acento tiene que ser **frío**: rojo y amarillo ya son la maqueta (y además 
   B `#5CC8F0` → Djenné 13,5 (más saturado y menos lavanda) · Guiza 32,6 · resto > 40. Los dos fríos y lejos del rojo y el amarillo
   de la maqueta.
 
-**Actualización 2026-12-02 (v2, aprobada; ver `tipografias-y-china-v2.md`):** el título pasa a `紫禁城` en Ma Shan Zheng (*kaishu* de
+**Actualización 2026-12-02 (v2, aprobada):** el título pasa a `紫禁城` en Ma Shan Zheng (*kaishu* de
 pincel, recortada a 6 glifos) con subtítulo *The Forbidden City* / *La Ciudad Prohibida*; el ambiente es "Laca y jade" (fondo `#2A0B0A`,
 acento `#58C48A`, luz neutra cálida, nieve fina solo dentro del haz); la maqueta va en tonos apagados cálidos y las casas de contexto
 son patios (*siheyuan*) con tejado chino de caballete, alero ancho y muros rojos. Lo de abajo es la historia de la decisión original.
