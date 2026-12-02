@@ -1,0 +1,9 @@
+/* Gulzar Arabic cut to the Urdu name of the museum label (تاج محل): 20 KB instead of the 204 KB of the full face. Rebuild it with fonttools if the name changes. */
+@font-face {
+  font-family: 'Gulzar';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./gulzar-arabic-name.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC;
+}

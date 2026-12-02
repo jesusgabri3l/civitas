@@ -11,7 +11,9 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const outDir = join(root, 'public', 'og');
+// OG_ONLY=<city> OG_MOMENT='{"chapter":4,"t":0.8}' OG_OUT=<dir>: one city, another moment, another folder (to compare candidates).
+const outDir = process.env.OG_OUT ?? join(root, 'public', 'og');
+const onlyCity = process.env.OG_ONLY;
 const port = 4399;
 const base = `http://localhost:${port}`;
 const GL_ARGS = ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'];
@@ -26,6 +28,7 @@ const MOMENTS = {
   'san-francisco': { chapter: 6 }, // Explore: the whole orange bridge
   giza: { chapter: 3, t: 1 }, // The casing closed, smooth and white
   'rio-de-janeiro': { chapter: 5, t: 0.4 }, // The lightning striking the right hand
+  'taj-mahal': { chapter: 2, t: 0.88, frame: { zoom: 1.5, x: 900, y: 340 } }, // Minarets leaning out, with their fall arcs
   djenne: { chapter: 5, t: 0.6 }, // Crépissage: the new coat of wet mud climbing the east wall
 };
 const HOME = { name: 'Civitas', kicker: 'The world’s monuments', display: "'Fraunces', Georgia, serif", weight: 600, accent: '#e8a33d', atTop: true };
@@ -115,7 +118,7 @@ async function shootCity(browser, id) {
   await page.goto(`${base}/${id}?quality=high`);
   await engineReady(page);
   await page.waitForFunction(() => window.__civitas.state().kind === 'monument', undefined, { timeout: 90000 });
-  const moment = MOMENTS[id];
+  const moment = onlyCity && process.env.OG_MOMENT ? JSON.parse(process.env.OG_MOMENT) : MOMENTS[id];
   if (!moment) console.warn(`warn ${id}: no moment in MOMENTS, using the first screen`);
   await page.evaluate(({ chapter, t, view }) => {
     const { engine } = window.__civitas;
@@ -124,6 +127,12 @@ async function shootCity(browser, id) {
   }, { chapter: moment?.chapter ?? 0, t: moment?.t ?? 1, view: moment?.view ?? null });
   // The sparkle never stops flashing, so for it only the camera is awaited.
   await untilStill(page, { frames: moment?.view !== 'sparkle' });
+  // frame {zoom, x, y}: a closer crop of the same shot (the canvas scaled around pixel x, y), without touching the page cameras.
+  if (moment?.frame) {
+    await page.evaluate(({ zoom, x, y }) => {
+      for (const canvas of document.querySelectorAll('canvas')) Object.assign(canvas.style, { transformOrigin: `${x}px ${y}px`, transform: `scale(${zoom})` });
+    }, moment.frame);
+  }
   const look = await page.evaluate(() => {
     const main = document.querySelector('main');
     const style = getComputedStyle(main);
@@ -160,8 +169,8 @@ async function main() {
   const browser = await chromium.launch({ executablePath, args: GL_ARGS });
   try {
     await waitForServer(`${base}/`);
-    await shootHome(browser);
-    for (const id of cityIds()) await shootCity(browser, id);
+    if (!onlyCity) await shootHome(browser);
+    for (const id of cityIds().filter((city) => !onlyCity || city === onlyCity)) await shootCity(browser, id);
   } finally {
     await browser.close();
     if (process.platform === 'win32') spawn('taskkill', ['/pid', String(server.pid), '/T', '/F'], { stdio: 'ignore' });

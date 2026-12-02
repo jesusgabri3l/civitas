@@ -381,6 +381,14 @@
   }
 }
 
+// ---------- Long chapters (`pace` in story.ts): a taller section, the text centered and moving as in any chapter ----------
+// Wide screens only: on a phone the text sits under the maquette and a taller section would only add empty scroll.
+.monument-chapter--long {
+  @include wide {
+    min-height: calc(100svh * var(--pace, 1));
+  }
+}
+
 .monument-explore {
   display: flex;
   flex-direction: column;
@@ -500,6 +508,11 @@
     font-family: var(--city-display);
     font-size: 1.25rem;
     letter-spacing: 0.06em;
+
+    // Nastaliq is tall and falls in a diagonal: it needs more leading so the strokes are not cut.
+    &[lang='ur'] {
+      line-height: 1.8;
+    }
   }
 
   &__caption {

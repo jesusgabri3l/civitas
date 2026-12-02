@@ -104,7 +104,7 @@ export const TINT = {
   door: 0x6f6a62,
 } as const;
 
-/** The accent of Rio (quaresmeira): the drawing, the piece that arrives, the new level, the strip just laid, the heart, the debris, the part under the finger. */
+/** The accent of Rio (canarinho): the drawing, the piece that arrives, the new level, the strip just laid, the heart, the debris, the part under the finger. */
 export const ACCENT = colorNumber(meta.theme.accent);
 
 /** Soapstone triangles: 3 cm on the real statue; the lattice is enlarged to read from the distance of the prologue (a shortcut of scale, as the bands of Giza). */

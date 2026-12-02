@@ -9,6 +9,7 @@ import { meta as paris } from './paris/meta';
 import { meta as rioDeJaneiro } from './rio-de-janeiro/meta';
 import { meta as rome } from './rome/meta';
 import { meta as sanFrancisco } from './san-francisco/meta';
+import { meta as tajMahal } from './taj-mahal/meta';
 
 /**
  * Registry of the cities, safe for the client (only the light `meta` of each one). To add a city: its folder in `cities/<id>/`
@@ -16,7 +17,7 @@ import { meta as sanFrancisco } from './san-francisco/meta';
  * The index search picks it up from `cities`:
  * drop its row from `soon` in data/monumentIndex.ts and give its meta `keywords` (tests/monumentIndex.test.ts checks it). The order is the one of the globe list and the nav.
  */
-export const cities = [athens, rome, paris, newYork, sanFrancisco, giza, rioDeJaneiro, djenne] as const;
+export const cities = [athens, rome, paris, newYork, sanFrancisco, giza, rioDeJaneiro, djenne, tajMahal] as const;
 
 export type DestinationId = (typeof cities)[number]['id'];
 
@@ -30,6 +31,7 @@ export const cityStageLoaders: Omit<StageLoaders, 'globe'> = {
   giza: () => import('./giza/stage/gizaStage'),
   'rio-de-janeiro': () => import('./rio-de-janeiro/stage/rioStage'),
   djenne: () => import('./djenne/stage/djenneStage'),
+  'taj-mahal': () => import('./taj-mahal/stage/tajMahalStage'),
 };
 
 /** A registered city, with every optional field of `CityMeta` and its id narrowed. */

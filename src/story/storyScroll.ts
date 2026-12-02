@@ -12,6 +12,20 @@ import { loadStoryHtml, storySections } from './storyContent';
 /** Where a chapter starts playing: its top at this height of the viewport (the text is coming into view). */
 const ENTER = '80%';
 
+/** A long chapter on a wide screen plays from its body entering (top at 92%) until its bottom is at 25%; any other chapter uses the section window. */
+const LONG_ENTER = 0.92;
+const LONG_LEAVE = 0.25;
+const isWide = () => window.matchMedia('(min-width: 48.01rem) and (min-aspect-ratio: 1/1)').matches;
+function longWindow(section: HTMLElement) {
+  const body = section.querySelector<HTMLElement>('.monument-chapter__body');
+  if (!body || !section.classList.contains('monument-chapter--long')) return {};
+  const top = () => body.getBoundingClientRect().top + window.scrollY;
+  return {
+    start: () => (isWide() ? top() - window.innerHeight * LONG_ENTER : `top ${ENTER}`),
+    end: () => (isWide() ? top() + body.offsetHeight - window.innerHeight * LONG_LEAVE : 'top top'),
+  };
+}
+
 export function startStoryScroll(): () => void {
   const root = document.querySelector<HTMLElement>('[data-story-root]');
   const main = document.querySelector<HTMLElement>('.the-stage');
@@ -74,7 +88,7 @@ export function startStoryScroll(): () => void {
     if (run !== building) return;
     gsap.registerPlugin(ScrollTrigger);
     // A chapter plays while its text comes into view (its top from ENTER of the viewport up to the top) and ends in place: what
-    // the visitor reads is what the maquette shows. Past that point it holds its final state until the next chapter comes in.
+    // the visitor reads is what the maquette shows. A long chapter (`pace`, wide screens) plays while its text body crosses the screen, so its text keeps moving at the normal speed. Past that point it holds its final state until the next chapter comes in.
     // The prologue is on screen from the start, so it has no trigger: it is the state before chapter 1 comes in.
     triggers = sections.slice(1).map((section, offset) => {
       const index = offset + 1;
@@ -82,6 +96,7 @@ export function startStoryScroll(): () => void {
         trigger: section,
         start: `top ${ENTER}`,
         end: 'top top',
+        ...longWindow(section),
         onUpdate: (self) => self.isActive && setStoryProgress(index, self.progress),
         onLeave: () => setStoryProgress(index, 1),
         onLeaveBack: () => setStoryProgress(index - 1, 1),

@@ -90,6 +90,13 @@ const crownRays = [-72, -48, -24, 0, 24, 48, 72]
           <path d={toronSticks} />
         </>
       )}
+      {story.motif === 'arch-reflection' && (
+        <>
+          <path d="M0 7 H360" />
+          <path d="M156 7 C156 3.5 168 1.5 180 0.5 C192 1.5 204 3.5 204 7" />
+          <path class="monument-chapter__motif-soft" d="M156 7 C156 10.5 168 12.5 180 13.5 C192 12.5 204 10.5 204 7" />
+        </>
+      )}
       {story.motif === 'courses' && (
         <>
           <path d="M0 13.5 H360" />
@@ -125,8 +132,9 @@ const crownRays = [-72, -48, -24, 0, 24, 48, 72]
 {
   chapters.map((chapter, index) => (
     <section
-      class:list={['monument-chapter', chapter.explore && 'monument-chapter--explore']}
+      class:list={['monument-chapter', chapter.explore && 'monument-chapter--explore', chapter.pace && 'monument-chapter--long']}
       id={`chapter-${chapter.id}`}
+      style={chapter.pace ? `--pace: ${chapter.pace}` : undefined}
       data-story
       aria-labelledby={`story-${chapter.id}`}
     >

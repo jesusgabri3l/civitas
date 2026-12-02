@@ -22,6 +22,8 @@ La silueta en cruz se reconoce en yeso, sin color, desde cualquier pantalla.
 
 **Elegida: A · Braços abertos** (2026-11-28). La opción B (Pedra-sabão) se descartó; su momento, el mosaico, queda como capítulo 3.
 
+> **Revisión 2026-12-01 (Jesús):** el acento tiene que evocar el lugar. Fuente **Gabarito** 600 (`@fontsource/gabarito`), fondo azul del globo de la bandera `#0A1838`, acento **amarelo canarinho** `#FFD500` (12,3:1). Los tonos de `rioConfig.ts` que salían del vino pasaron a azul. La tabla de abajo es la identidad original (histórico).
+
 | | A · Braços abertos |
 |---|---|
 | Fuente de títulos | **Poiret One** 400 (`@fontsource/poiret-one`, OFL 1.1, latin + latin-ext: tildes, ñ, ã, ç) |

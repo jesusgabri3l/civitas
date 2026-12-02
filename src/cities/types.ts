@@ -72,6 +72,8 @@ export interface StoryChapter {
   title: string;
   /** Language of the title when it is not English (the hero's Greek). */
   titleLang?: string;
+  /** How many screens of scroll the chapter lasts (default 1): above 1 the section is taller and the chapter plays while its text crosses the screen. Wide screens only. */
+  pace?: number;
   paragraphs: string[];
   facts?: { label: string; value: string }[];
   /** Only the last chapter: what the visitor can do with the maquette. */
@@ -104,8 +106,8 @@ export interface MuseumLabel {
   lines: string[];
 }
 
-/** The fine graphic line under the hero title (docs/ART-DIRECTION.md §4): greek key, double rule, iron truss, the seven rays of a crown, the cable of a bridge between two towers, a pyramid with one stepped slope and one smooth, a line with five verticals of uneven length (the straight folds of the mantle), a line crossed by pairs of short sticks (the toron of Djenné). */
-export type StoryMotif = 'greek-key' | 'double-rule' | 'truss' | 'crown-rays' | 'catenary' | 'courses' | 'pregas' | 'toron';
+/** The fine graphic line under the hero title (docs/ART-DIRECTION.md §4): greek key, double rule, iron truss, the seven rays of a crown, the cable of a bridge between two towers, a pyramid with one stepped slope and one smooth, a line with five verticals of uneven length (the straight folds of the mantle), a line crossed by pairs of short sticks (the toron of Djenné), a pointed arch over a line with its reflection below (the Taj Mahal). */
+export type StoryMotif = 'greek-key' | 'double-rule' | 'truss' | 'crown-rays' | 'catenary' | 'courses' | 'pregas' | 'toron' | 'arch-reflection';
 
 export interface MonumentStory {
   /** Top bar: the city in English and in its own name and script (`cityLocalLang`: its language tag). */

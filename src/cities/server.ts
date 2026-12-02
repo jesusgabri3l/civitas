@@ -25,12 +25,15 @@ import { story as romeStoryEs } from './rome/story.es';
 import { fontPreloads as sanFranciscoFonts } from './san-francisco/fonts';
 import { story as sanFranciscoStory } from './san-francisco/story';
 import { story as sanFranciscoStoryEs } from './san-francisco/story.es';
+import { fontPreloads as tajMahalFonts } from './taj-mahal/fonts';
+import { story as tajMahalStory } from './taj-mahal/story';
+import { story as tajMahalStoryEs } from './taj-mahal/story.es';
 import type { MonumentStory } from './types';
 
 /** The story of each monument that has its page built, per language. A city without one shows its stage alone. */
 export const monumentStories: Record<Lang, Partial<Record<DestinationId, MonumentStory>>> = {
-  en: { athens: athensStory, rome: romeStory, paris: parisStory, 'new-york': newYorkStory, 'san-francisco': sanFranciscoStory, giza: gizaStory, 'rio-de-janeiro': rioStory, djenne: djenneStory },
-  es: { athens: athensStoryEs, rome: romeStoryEs, paris: parisStoryEs, 'new-york': newYorkStoryEs, 'san-francisco': sanFranciscoStoryEs, giza: gizaStoryEs, 'rio-de-janeiro': rioStoryEs, djenne: djenneStoryEs },
+  en: { athens: athensStory, rome: romeStory, paris: parisStory, 'new-york': newYorkStory, 'san-francisco': sanFranciscoStory, giza: gizaStory, 'rio-de-janeiro': rioStory, djenne: djenneStory, 'taj-mahal': tajMahalStory },
+  es: { athens: athensStoryEs, rome: romeStoryEs, paris: parisStoryEs, 'new-york': newYorkStoryEs, 'san-francisco': sanFranciscoStoryEs, giza: gizaStoryEs, 'rio-de-janeiro': rioStoryEs, djenne: djenneStoryEs, 'taj-mahal': tajMahalStoryEs },
 };
 
 /** Fonts to preload on the page of each city (all their CSS is imported here, so SPA navigation finds them ready). */
@@ -43,4 +46,5 @@ export const fontPreloads: Record<DestinationId, string[]> = {
   giza: gizaFonts,
   'rio-de-janeiro': rioFonts,
   djenne: djenneFonts,
+  'taj-mahal': tajMahalFonts,
 };
