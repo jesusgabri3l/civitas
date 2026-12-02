@@ -48,6 +48,10 @@ const textHidden = onGlobe || Boolean(storyCity);
   if (canvas) {
     const initial = canvas.closest<HTMLElement>('.the-stage')?.dataset.initialState as StageId | undefined;
     void stageLoaders[initial ?? 'globe']?.().catch(() => {});
-    void import('../engine/startCivitas').then(({ startCivitas }) => startCivitas(canvas));
+    // The download starts now; running it waits for an idle moment so the first paint and input are not blocked (300 ms at most).
+    const whenIdle = (run: () => void) =>
+      'requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 300 }) : setTimeout(run, 1);
+    const loading = import('../engine/startCivitas');
+    whenIdle(() => void loading.then(({ startCivitas }) => startCivitas(canvas)));
   }
 </script>

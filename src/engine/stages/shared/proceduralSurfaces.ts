@@ -1,5 +1,6 @@
 import { CanvasTexture, LinearFilter, RepeatWrapping, SRGBColorSpace } from 'three';
 import { createRandom } from '../../utils/random';
+import { yieldToMain } from '../../utils/yieldToMain';
 
 /**
  * Procedural canvas textures for the room props (reusable by the other cities): worn plaster/stone, a soft light cookie.
@@ -51,7 +52,7 @@ function createSurface(width: number, height: number) {
  * Worn stone/plaster in grayscale: low-amplitude mottling in tone and roughness, faint veins, a few chips. The color map is a tone
  * (sRGB, 1.0 = `STONE_TONE_PEAK`/1.2 of white) that each city tints with `material.color`; the other two are linear data.
  */
-function createStoneTextures(): StoneTextures {
+function* createStoneTextures(): Generator<void, StoneTextures> {
   const { width, height } = STONE_SIZE;
   const broad = createValueNoise(6, STONE_SEED);
   const medium = createValueNoise(18, STONE_SEED + 1);
@@ -82,6 +83,8 @@ function createStoneTextures(): StoneTextures {
       bumpData[index] = bumpData[index + 1] = bumpData[index + 2] = bumpValue;
       bumpData[index + 3] = 255;
     }
+    // A pause every 32 rows: the async path hands the main thread back here (8 short tasks instead of one long one).
+    if (y % 32 === 31) yield;
   }
 
   const [map, roughnessMap, bumpMap] = [tone, rough, bump].map(({ canvas, context, image }, kind) => {
@@ -100,11 +103,32 @@ function createStoneTextures(): StoneTextures {
 }
 
 let sharedStone: StoneTextures | null = null;
+let stoneLoading: Promise<StoneTextures> | null = null;
 let sharedCookie: CanvasTexture | null = null;
 
 /** The stone every city's pedestal shares (built once, kept for the session: nobody disposes it). */
 export function getStoneTextures(): StoneTextures {
-  return (sharedStone ??= createStoneTextures());
+  if (sharedStone) return sharedStone;
+  const steps = createStoneTextures();
+  let step = steps.next();
+  while (!step.done) step = steps.next();
+  return (sharedStone = step.value);
+}
+
+/** Same stone, built in short slices so landing on a city doesn't block input; the stages await it before their `Exhibit`. */
+export function loadStoneTextures(): Promise<StoneTextures> {
+  if (sharedStone) return Promise.resolve(sharedStone);
+  return (stoneLoading ??= (async () => {
+    const steps = createStoneTextures();
+    let step = steps.next();
+    while (!step.done) {
+      await yieldToMain();
+      // The sync path may have finished it meanwhile.
+      if (sharedStone) return sharedStone;
+      step = steps.next();
+    }
+    return (sharedStone = step.value);
+  })());
 }
 
 /** The spot cookie every city shares (built once, kept for the session). */
@@ -115,9 +139,9 @@ export function getSoftPoolCookie(): CanvasTexture {
 /** Builds both while the globe is on screen, so entering a city finds them ready. */
 export function warmProceduralSurfaces() {
   // One long task per texture instead of both in a row: each runs in its own idle slot.
-  const steps = [getStoneTextures, getSoftPoolCookie];
+  const steps = [loadStoneTextures, getSoftPoolCookie];
   const runNext = () => {
-    steps.shift()?.();
+    void steps.shift()?.();
     if (steps.length) schedule();
   };
   const schedule = () => {

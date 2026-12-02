@@ -26,7 +26,7 @@ import { BeamDust } from './BeamDust';
 import { ContactShadow } from './ContactShadow';
 import { Exhibit } from './Exhibit';
 import { ExploreOrbit, type OrbitLimits } from './ExploreOrbit';
-import { getSoftPoolCookie } from './proceduralSurfaces';
+import { getSoftPoolCookie, loadStoneTextures } from './proceduralSurfaces';
 import { StoryCamera, type CameraKey, type CameraTrack } from './StoryCamera';
 
 /**
@@ -341,6 +341,7 @@ export function createMonumentStage<S extends Record<string, number>>(host: Stag
         scene.add(rim, rim.target);
       }
 
+      await loadStoneTextures();
       exhibit = new Exhibit(env);
       scene.add(exhibit.mesh);
       if (env.contact) {
