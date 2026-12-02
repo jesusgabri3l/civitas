@@ -95,7 +95,7 @@ export class Exhibit {
 
   /** Faint additive cone from the lamp down to the pedestal, with soft edges and fading toward the model. */
   private buildBeam({ spot, beam }: MonumentEnvironment) {
-    const apex = new Vector3(...spot.position);
+    const apex = new Vector3(...(beam.from ?? spot.position));
     const aim = new Vector3(...spot.target);
     const direction = aim.clone().sub(apex);
     const length = direction.length();

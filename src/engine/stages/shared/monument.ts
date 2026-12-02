@@ -55,8 +55,9 @@ export interface MonumentEnvironment {
     /** A soft irregular cookie turns the floor patch into a pool of gallery light (needs shadows). */
     cookie: boolean;
   };
-  /** Faint additive volume of the spot: `angle` of its cone in degrees (narrower than the lit area). */
-  beam: { angle: number; opacity: number; color: number };
+  /** Faint additive volume of the spot: `angle` of its cone in degrees (narrower than the lit area). `from`: apex of the cone when it
+   *  should not start at the spot (a low sun lights the model, but the museum cone still comes from above). */
+  beam: { angle: number; opacity: number; color: number; from?: [number, number, number] };
   fill: { sky: number; ground: number; intensity: number };
   /** Very faint back light that separates the model from the dark. */
   rim: { color: number; intensity: number; position: [number, number, number] } | null;

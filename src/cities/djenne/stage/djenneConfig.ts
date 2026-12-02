@@ -5,7 +5,7 @@ import type { CameraKey, CameraTrack } from '../../../engine/stages/shared/Story
 
 /**
  * Djenné: the Great Mosque as a maquette in three earth tones at the dawn of the Crépissage (docs/ART-DIRECTION.md, docs/briefs/djenne.md).
- * Identity: plum dawn haze, rice green. Everything the stage needs is here.
+ * Identity: petrol-blue ground, golden dawn light, rice green. Everything the stage needs is here.
  *
  * Model axes: x = east (the qibla wall faces east, over the market), z = south, `y = 0` is the foot of the platform, on top of the
  * pedestal. The model is built in real meters and its root is scaled by `SCALE`; the environment and the camera are in scene units.
@@ -55,16 +55,16 @@ export const DJENNE_ENV: MonumentEnvironment = {
   backdrop: colorNumber(meta.theme.ground),
   floorY: BASE_Y - PEDESTAL_HEIGHT,
   fog: { near: 300, far: 800 },
-  floor: { color: 0x2c1424, roughness: 0.7 },
+  floor: { color: 0x0b2125, roughness: 0.7 },
   pedestal: { width: PEDESTAL_WIDTH, depth: PEDESTAL_WIDTH, height: PEDESTAL_HEIGHT, color: 0x8a847a, bevel: 0.2 },
-  // Low raking sun from the east (about 22 deg): long shadows of the toron on the qibla wall; mauve fill and a faint rim.
-  spot: { position: [200, 90, 70], target: [0, 8, 0], angle: 20, penumbra: 0.9, intensity: 3.4, color: 0xffc9a0, softness: 3, decay: 2, cookie: false },
-  beam: { angle: 12, opacity: 0.04, color: 0xffc9a0 },
-  fill: { sky: 0x8a6a8c, ground: 0x381a2e, intensity: 0.3 },
+  // Low raking sun from the east (about 22 deg): long shadows of the toron on the qibla wall; teal fill and a faint rim.
+  spot: { position: [200, 90, 70], target: [0, 8, 0], angle: 20, penumbra: 0.9, intensity: 3.4, color: 0xffdcae, softness: 3, decay: 2, cookie: false },
+  beam: { angle: 12, opacity: 0.1, color: 0xffdcae, from: [93, 218, 192] },
+  fill: { sky: 0x6f8c8a, ground: 0x102b30, intensity: 0.3 },
   // A faint counter-light from the west, warm-neutral: a cool one paints a blue band on the floor behind the maquette.
-  rim: { color: 0xc8b4c8, intensity: 0.06, position: [-250, 60, 40] },
+  rim: { color: 0xd2d0c4, intensity: 0.06, position: [-250, 60, 40] },
   contact: { opacity: 0.4, width: scene(MOSQUE.platform.size) + 6, depth: scene(MOSQUE.platform.size) + 6 },
-  dust: { color: 0xffd2b0, baseAlpha: 0.12, size: 0.8 },
+  dust: { color: 0xffe0b8, baseAlpha: 0.12, size: 0.8 },
   shadows: true,
   shadowFar: 400,
   bias: -0.0004,
@@ -73,8 +73,8 @@ export const DJENNE_ENV: MonumentEnvironment = {
   framingX: 0.24,
 };
 
-/** Dry pink haze at ground level: one soft sheet (real meters). */
-export const HAZE = { color: 0xc89aa0, y: 1.2, size: 260, opacity: 0.2 } as const;
+/** Dry dust haze at ground level: one soft sheet (real meters). */
+export const HAZE = { color: 0xc8b48c, y: 1.2, size: 260, opacity: 0.2 } as const;
 
 /**
  * Toon bands (shadow, mid, light: share of the lit color). The material is white: every piece carries its own earth tone. The

@@ -1,7 +1,7 @@
 import type { CityMeta } from '../types';
 
 /**
- * Djenné: dawn of the Crépissage (plum haze), rice green. Alkalami is the sudani hand of the Arabic script of West Africa; the title is the Arabic
+ * Djenné: dawn of the Crépissage on a petrol-blue night, rice green. Alkalami is the sudani hand of the Arabic script of West Africa; the title is the Arabic
  * name and the Latin glyphs stay for the chapter titles. The maquette is painted in three earth tones (docs/briefs/djenne.md).
  */
 export const meta = {
@@ -34,7 +34,7 @@ export const meta = {
     date: '1907',
   },
   theme: {
-    ground: '#381a2e',
+    ground: '#102b30',
     accent: '#b4d65e',
     accentStrong: '#b4d65e',
     fontDisplay: "'Alkalami', 'Noto Naskh Arabic', 'Roboto Slab', Georgia, serif",
