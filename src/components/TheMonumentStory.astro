@@ -201,7 +201,7 @@ const crownRays = [-72, -48, -24, 0, 24, 48, 72]
         )}
         {index === chapters.length - 1 && (
           <p class="monument-chapter__byline">
-            {ui[lang].madeBy} <a href={AUTHOR.url} target="_blank" rel="noopener">{AUTHOR.name}</a>
+            {ui[lang].madeBy} <a href={AUTHOR.url} target="_blank" rel="noopener" data-umami-event="author_click" data-umami-event-from="monument" data-umami-event-city={Astro.params.city}>{AUTHOR.name}</a>
           </p>
         )}
       </div>

@@ -6,7 +6,7 @@ Fecha: 2 de diciembre de 2026. El diseño está en [ART-DIRECTION.md](ART-DIRECT
 
 - **Sitio**: visitcivitas.com. Repo `jesusgabri3l/civitas`, Vercel (proyecto `civitas`, cada push a `main` despliega solo). El dominio se compró en Vercel. `www` → apex con 308 en Vercel → Settings → Domains (no hay `vercel.json`). Todo prerenderizado salvo `/api/suggest`.
 - **Suggest a monument**: formulario → `/api/suggest` → Turnstile → Google Sheet (cuenta de servicio `civitas-suggest@civitas-513317`). Detalle en [SUGGEST-SETUP.md](SUGGEST-SETUP.md).
-- **Analítica**: Umami, solo en producción (`TheLayout.astro`, helper `src/state/track.ts`). Eventos: `city_open`, `chapter_reached`, `explore_view`, `piece_open`, `suggest_sent` y `web_vital` (RUM; Umami free no tiene API, se revisa a mano). El back/forward se cuenta a mano en `router.ts`.
+- **Analítica**: Umami, solo en producción (`TheLayout.astro`, helper `src/state/track.ts`). Eventos: `city_open`, `chapter_reached`, `explore_view`, `piece_open`, `suggest_sent`, `author_click` {from: index|monument, city} (atributo `data-umami-event`, sin JS) y `web_vital` (RUM; Umami free no tiene API, se revisa a mano). El back/forward se cuenta a mano en `router.ts`.
 - **Las 10 ciudades**, en inglés y español, con SEO fase C hecha. Cada una tiene su brief en `docs/briefs/`, con la identidad aprobada y las fuentes de los datos.
 
 | Ciudad | Ruta | Modelo |

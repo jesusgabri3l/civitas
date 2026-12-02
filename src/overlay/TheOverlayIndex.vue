@@ -227,7 +227,7 @@ onBeforeUnmount(() => {
           </div>
 
           <p class="the-overlay-index__byline">
-            {{ text.madeBy }} <a :href="AUTHOR.url" target="_blank" rel="noopener">{{ AUTHOR.name }}</a>
+            {{ text.madeBy }} <a :href="AUTHOR.url" target="_blank" rel="noopener" data-umami-event="author_click" data-umami-event-from="index">{{ AUTHOR.name }}</a>
           </p>
         </template>
 
