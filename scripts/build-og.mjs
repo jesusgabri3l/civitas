@@ -30,6 +30,7 @@ const MOMENTS = {
   'rio-de-janeiro': { chapter: 5, t: 0.4 }, // The lightning striking the right hand
   'taj-mahal': { chapter: 2, t: 0.88, frame: { zoom: 1.5, x: 900, y: 340 } }, // Minarets leaning out, with their fall arcs
   djenne: { chapter: 5, t: 0.6 }, // Crépissage: the new coat of wet mud climbing the east wall
+  'forbidden-city': { chapter: 3, t: 0.5 }, // Dougong: the brackets coming apart in jade under the roof
 };
 const HOME = { name: 'Civitas', kicker: 'The world’s monuments', display: "'Fraunces', Georgia, serif", weight: 600, accent: '#e8a33d', atTop: true };
 

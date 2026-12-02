@@ -6,6 +6,9 @@ import { story as athensStoryEs } from './athens/story.es';
 import { fontPreloads as djenneFonts } from './djenne/fonts';
 import { story as djenneStory } from './djenne/story';
 import { story as djenneStoryEs } from './djenne/story.es';
+import { fontPreloads as forbiddenCityFonts } from './forbidden-city/fonts';
+import { story as forbiddenCityStory } from './forbidden-city/story';
+import { story as forbiddenCityStoryEs } from './forbidden-city/story.es';
 import { fontPreloads as gizaFonts } from './giza/fonts';
 import { story as gizaStory } from './giza/story';
 import { story as gizaStoryEs } from './giza/story.es';
@@ -32,8 +35,8 @@ import type { MonumentStory } from './types';
 
 /** The story of each monument that has its page built, per language. A city without one shows its stage alone. */
 export const monumentStories: Record<Lang, Partial<Record<DestinationId, MonumentStory>>> = {
-  en: { athens: athensStory, rome: romeStory, paris: parisStory, 'new-york': newYorkStory, 'san-francisco': sanFranciscoStory, giza: gizaStory, 'rio-de-janeiro': rioStory, djenne: djenneStory, 'taj-mahal': tajMahalStory },
-  es: { athens: athensStoryEs, rome: romeStoryEs, paris: parisStoryEs, 'new-york': newYorkStoryEs, 'san-francisco': sanFranciscoStoryEs, giza: gizaStoryEs, 'rio-de-janeiro': rioStoryEs, djenne: djenneStoryEs, 'taj-mahal': tajMahalStoryEs },
+  en: { athens: athensStory, rome: romeStory, paris: parisStory, 'new-york': newYorkStory, 'san-francisco': sanFranciscoStory, giza: gizaStory, 'rio-de-janeiro': rioStory, djenne: djenneStory, 'taj-mahal': tajMahalStory, 'forbidden-city': forbiddenCityStory },
+  es: { athens: athensStoryEs, rome: romeStoryEs, paris: parisStoryEs, 'new-york': newYorkStoryEs, 'san-francisco': sanFranciscoStoryEs, giza: gizaStoryEs, 'rio-de-janeiro': rioStoryEs, djenne: djenneStoryEs, 'taj-mahal': tajMahalStoryEs, 'forbidden-city': forbiddenCityStoryEs },
 };
 
 /** Fonts to preload on the page of each city (all their CSS is imported here, so SPA navigation finds them ready). */
@@ -47,4 +50,5 @@ export const fontPreloads: Record<DestinationId, string[]> = {
   'rio-de-janeiro': rioFonts,
   djenne: djenneFonts,
   'taj-mahal': tajMahalFonts,
+  'forbidden-city': forbiddenCityFonts,
 };

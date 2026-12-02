@@ -3,6 +3,7 @@ import { DEFAULT_LANG, withLang, type Lang } from '../i18n/lang';
 import type { CityMeta } from './types';
 import { meta as athens } from './athens/meta';
 import { meta as djenne } from './djenne/meta';
+import { meta as forbiddenCity } from './forbidden-city/meta';
 import { meta as giza } from './giza/meta';
 import { meta as newYork } from './new-york/meta';
 import { meta as paris } from './paris/meta';
@@ -17,7 +18,7 @@ import { meta as tajMahal } from './taj-mahal/meta';
  * The index search picks it up from `cities`:
  * drop its row from `soon` in data/monumentIndex.ts and give its meta `keywords` (tests/monumentIndex.test.ts checks it). The order is the one of the globe list and the nav.
  */
-export const cities = [athens, rome, paris, newYork, sanFrancisco, giza, rioDeJaneiro, djenne, tajMahal] as const;
+export const cities = [athens, rome, paris, newYork, sanFrancisco, giza, rioDeJaneiro, djenne, tajMahal, forbiddenCity] as const;
 
 export type DestinationId = (typeof cities)[number]['id'];
 
@@ -32,6 +33,7 @@ export const cityStageLoaders: Omit<StageLoaders, 'globe'> = {
   'rio-de-janeiro': () => import('./rio-de-janeiro/stage/rioStage'),
   djenne: () => import('./djenne/stage/djenneStage'),
   'taj-mahal': () => import('./taj-mahal/stage/tajMahalStage'),
+  'forbidden-city': () => import('./forbidden-city/stage/forbiddenCityStage'),
 };
 
 /** A registered city, with every optional field of `CityMeta` and its id narrowed. */

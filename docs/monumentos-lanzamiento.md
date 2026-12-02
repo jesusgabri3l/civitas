@@ -18,7 +18,7 @@ Agrupar los hotspots del globo: descartado por ahora (2026-11-28); revisar al su
 | 7 | Sudamérica | Cristo Redentor | Río de Janeiro (Brasil) | Hecho (construido 2026-11-28; reemplaza a Machu Picchu, abajo; `docs/briefs/christ-the-redeemer.md`) |
 | 8 | África (oeste) | Gran Mezquita de Djenné | Djenné (Malí) | Hecho (publicado el 2026-12-01; `docs/briefs/djenne.md`) |
 | 9 | Asia (sur) | Taj Mahal | Agra (India) | Hecho (construido 2026-12-01, modelo importado; `docs/briefs/taj-mahal.md`) |
-| 10 | Asia (este) | Ciudad Prohibida | Pekín | Elegido; enfoque aprobado: solo el eje central (abajo) |
+| 10 | Asia (este) | Ciudad Prohibida | Pekín | Hecho (construido y aprobado 2026-12-02, modelo importado, SEO fase C; `docs/briefs/forbidden-city.md`) |
 
 Por qué esta mezcla: EE. UU. queda en dos costas, Sudamérica va al sur para que México no quede pegado a EE. UU., y África y Asia tienen cada una dos puntos separados.
 

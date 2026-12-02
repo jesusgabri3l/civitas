@@ -1,0 +1,9 @@
+/* Ma Shan Zheng cut to the six glyphs of the title and the museum label (紫禁城 · 太和殿): 3.7 KB instead of the full face. Rebuild it with fonttools if the name changes. Weight range so the city's 600 does not fake a bold. */
+@font-face {
+  font-family: 'Ma Shan Zheng';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(./ma-shan-zheng-name.woff2) format('woff2');
+  unicode-range: U+592A, U+548C, U+57CE, U+6BBF, U+7981, U+7D2B;
+}

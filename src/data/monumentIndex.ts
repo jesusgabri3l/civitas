@@ -29,9 +29,7 @@ interface SoonTexts {
   date: string;
 }
 
-const soon: readonly (SoonTexts & { year: number; region: Region; keywords: readonly string[]; es: SoonTexts })[] = [
-  { monument: 'Forbidden City', place: 'Beijing, China', date: '1420', year: 1420, region: 'Asia', keywords: ['Gugong', '故宫', 'Imperial Palace', 'Ming'], es: { monument: 'Ciudad Prohibida', place: 'Pekín, China', date: '1420' } },
-];
+const soon: readonly (SoonTexts & { year: number; region: Region; keywords: readonly string[]; es: SoonTexts })[] = [];
 
 function buildIndex(lang: Lang): readonly MonumentIndexEntry[] {
   const other = otherLang(lang);
