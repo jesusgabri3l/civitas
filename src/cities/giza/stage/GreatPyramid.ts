@@ -88,11 +88,12 @@ const smooth = (value: number) => {
 const FRONT_BANDS = 6;
 /** The base band never goes: taken down, the pyramid leaves it as the platform the plateau is traced on and the trunk rises from. */
 const risen = (state: GizaState, band: number) => (band === 0 ? 1 : smooth((state.courses * (PYRAMID.bands + FRONT_BANDS) - band) / FRONT_BANDS));
-/** The heap of Tura stone that waits beside the east face while the casing is laid (it shrinks as the casing rises). */
-const turaPile = (casing: number) => smooth(casing / 0.12) * (1 - smooth((casing - 0.75) / 0.25));
+/** The heap of Tura stone beside the east face: it feeds the casing, one block per share of it, each flying up to the band being laid. */
+const TURA = { group: 2, flight: 0.12, reach: 0.7, arc: 14 } as const;
 
 const matrix = new Matrix4();
 const position = new Vector3();
+const aim = new Vector3();
 const scale = new Vector3();
 const quaternion = new Quaternion();
 const euler = new Euler();
@@ -475,9 +476,25 @@ export class GreatPyramid implements MonumentModel<GizaState> {
       case 'quarry': {
         const window = (state.quarries - role.group / 3) * 3;
         let arrived = smooth((window - (0.6 * role.order) / role.count) / 0.4);
-        if (role.group === 2) arrived = Math.max(arrived, turaPile(state.casing));
+        let flight = 0;
+        if (role.group === TURA.group) {
+          // Only `tura` moves it: mixed with `quarries`, both easing at once across chapters 1-2 made the heap dip and come back.
+          arrived = smooth((state.tura - (0.6 * role.order) / role.count) / 0.4);
+          // The top blocks go first; each one lands on the band of the east face the casing is laying right now.
+          flight = smooth((state.casing - 0.03 - (0.85 * (role.count - 1 - role.order)) / role.count) / TURA.flight);
+          if (flight > 0) {
+            const height = state.casing * PYRAMID.height * 0.9;
+            const half = casingHalfWidth(height);
+            aim.set(half, height, Math.max(-TURA.reach * half, Math.min(TURA.reach * half, position.z)));
+            position.lerp(aim, flight);
+            position.y += Math.sin(Math.PI * flight) * TURA.arc;
+            scale.multiplyScalar(1 - smooth((flight - 0.75) / 0.25));
+          }
+        }
         position.y += (1 - arrived) * 30;
         scale.multiplyScalar(arrived);
+        // Tura is in accent only on its way to the casing: arriving on the plateau it is not what the story is about yet.
+        if (role.group === TURA.group) return arrived > 0 && flight > 0 && flight < 1;
         return arrived > 0 && arrived < 1;
       }
       case 'debris': {
@@ -514,7 +531,7 @@ export class GreatPyramid implements MonumentModel<GizaState> {
   setState(state: GizaState) {
     const open = state.section > 0.001;
     const shapeMoved =
-      !this.matricesPlaced || (['quarries', 'courses', 'casing', 'strip', 'tunnel', 'section'] as const).some((key) => state[key] !== this.state[key]);
+      !this.matricesPlaced || (['quarries', 'tura', 'courses', 'casing', 'strip', 'tunnel', 'section'] as const).some((key) => state[key] !== this.state[key]);
     this.matricesPlaced = true;
     // The markers show where the interior is being laid: taken down (into chapter 1, or scrolling back) they stay plaster.
     if (state.courses !== this.state.courses) this.laying = state.courses > this.state.courses;

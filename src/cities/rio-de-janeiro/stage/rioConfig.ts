@@ -74,7 +74,7 @@ export const RIO_ENV: MonumentEnvironment = {
   pedestal: { width: 76, depth: 56, height: EXHIBIT_HEIGHT, color: 0x84807c, bevel: 0.2 },
   // Blue hour: a cold, neutral overhead spot, and a dim fill from below so the spot reads.
   spot: { position: [-34, 130, 70], target: [0, 24, 0], angle: 20, penumbra: 0.9, intensity: 3.2, color: 0xe6ecf6, softness: 3, decay: 2, cookie: true },
-  beam: { angle: 11, opacity: 0.04, color: 0xdfe6f2 },
+  beam: { angle: 9, opacity: 0.14, color: 0xdfe6f2 },
   fill: { sky: 0x7f93b8, ground: 0x0a1838, intensity: 0.26 },
   rim: { color: 0x90a8cc, intensity: 0.08, position: [60, 80, -130] },
   contact: { opacity: 0.4, width: 18, depth: 18 },

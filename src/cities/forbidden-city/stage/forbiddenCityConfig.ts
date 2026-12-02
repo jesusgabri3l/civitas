@@ -64,7 +64,7 @@ export const FORBIDDEN_ENV: MonumentEnvironment = {
   pedestal: { width: PEDESTAL_WIDTH, depth: PEDESTAL_DEPTH, height: PEDESTAL_HEIGHT, color: 0x6b6763, bevel: 0.2 },
   // Winter night lit by the palace floodlights: a neutral warm, high spot, so the south faces catch the mid band and the painted colors read.
   spot: { position: LAMP, target: [0, 10, -8], angle: 30, penumbra: 0.9, intensity: 3, color: 0xfff1de, softness: 3, decay: 2, cookie: false },
-  beam: { angle: 12, opacity: 0.04, color: 0xfff1de },
+  beam: { angle: 8, opacity: 0.1, color: 0xfff1de },
   // A cold sky fill over the lacquer of the ground and a cold counter-light from the north (the Pole Star).
   fill: { sky: 0x7f8fb0, ground: 0x2a0b0a, intensity: 0.38 },
   rim: { color: 0xb8c8e8, intensity: 0.12, position: [-200, 80, -160] },

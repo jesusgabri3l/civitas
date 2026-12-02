@@ -59,7 +59,7 @@ export const DJENNE_ENV: MonumentEnvironment = {
   pedestal: { width: PEDESTAL_WIDTH, depth: PEDESTAL_WIDTH, height: PEDESTAL_HEIGHT, color: 0x8a847a, bevel: 0.2 },
   // Low raking sun from the east (about 22 deg): long shadows of the toron on the qibla wall; teal fill and a faint rim.
   spot: { position: [200, 90, 70], target: [0, 8, 0], angle: 20, penumbra: 0.9, intensity: 3.4, color: 0xffdcae, softness: 3, decay: 2, cookie: false },
-  beam: { angle: 12, opacity: 0.1, color: 0xffdcae, from: [93, 218, 192] },
+  beam: { angle: 7, opacity: 0.2, color: 0xffdcae, from: [93, 218, 192] },
   fill: { sky: 0x6f8c8a, ground: 0x102b30, intensity: 0.3 },
   // A faint counter-light from the west, warm-neutral: a cool one paints a blue band on the floor behind the maquette.
   rim: { color: 0xd2d0c4, intensity: 0.06, position: [-250, 60, 40] },

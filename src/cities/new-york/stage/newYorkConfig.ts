@@ -68,7 +68,7 @@ export const NEW_YORK_ENV: MonumentEnvironment = {
   pedestal: { width: 130, depth: 130, height: PEDESTAL_HEIGHT, color: 0x84827c, bevel: 0.2 },
   // Cold dawn over the harbor: a cool spot with a faint green cast.
   spot: { position: [-85, 260, 130], target: [0, 55, 0], angle: 20, penumbra: 0.9, intensity: 2.7, color: 0xe4f2ec, softness: 3, decay: 2, cookie: true },
-  beam: { angle: 12, opacity: 0.04, color: 0xd8eee6 },
+  beam: { angle: 12, opacity: 0.07, color: 0xd8eee6 },
   fill: { sky: 0xcbe0d8, ground: 0x12201d, intensity: 0.5 },
   rim: { color: 0x93c9d6, intensity: 0.4, position: [170, 120, -250] },
   contact: { opacity: 0.4, width: 120, depth: 120 },

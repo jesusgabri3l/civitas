@@ -79,8 +79,10 @@ export const GIZA_ENV: MonumentEnvironment = {
   floor: { color: 0x1c1409, roughness: 0.7 },
   pedestal: { width: scene(2 * PYRAMID.halfBase) + 17, depth: scene(2 * PYRAMID.halfBase) + 17, height: PEDESTAL_HEIGHT, color: 0x8a847a, bevel: 0.2 },
   // Same light as the Taj Mahal: a high spot from the front right, a mid-tone fill in the hue of the city and a faint rim.
-  spot: { position: [96, 229, 198], target: [0, 12, 0], angle: 15, penumbra: 0.9, intensity: 3, color: 0xffd9a8, softness: 3, decay: 2, cookie: false },
-  beam: { angle: 11, opacity: 0.04, color: 0xffd9a8 },
+  // Steeper than the 51.8° faces (58° up): lower, the north face fell in the pyramid's own shadow and the entrance and the tunnel
+  // were lost. The visible cone keeps its old apex (`from`), where it reads best from the hero.
+  spot: { position: [96, 260, 120], target: [0, 12, 0], angle: 15, penumbra: 0.9, intensity: 3, color: 0xffd9a8, softness: 3, decay: 2, cookie: false },
+  beam: { angle: 10, opacity: 0.06, color: 0xffd9a8, from: [96, 229, 198] },
   fill: { sky: 0xa8946c, ground: 0x241a0c, intensity: 0.38 },
   // A faint cool counter-light from the west.
   rim: { color: 0x9db8e8, intensity: 0.08, position: [-250, 60, 40] },
@@ -114,7 +116,8 @@ export const SAND = { y: 3, size: [340, 340] as const, opacity: 0.22 } as const;
 
 /**
  * State of the maquette, each 0..1. `plateau`: the square of the base and the four cardinal marks. `quarries`: the three heaps of
- * blocks arrive one after the other (plateau limestone, Aswan granite, Tura limestone). `courses`: the core rises band by band.
+ * blocks arrive one after the other (plateau limestone, Aswan granite, Tura limestone). `tura`: the Tura heap (it arrives with the
+ * others, stays while they go, waits for the casing, and the casing empties it). `courses`: the core rises band by band.
  * `casing`: the smooth skin covers the core from the bottom up. `strip`: the casing falls from the top and the tip is lost. `tunnel`:
  * the robbers' tunnel on the north face. `section`: the east half is withdrawn and the cut shows the inside. `void`: the Big Void
  * and the north corridor as dashed outlines.
@@ -122,6 +125,7 @@ export const SAND = { y: 3, size: [340, 340] as const, opacity: 0.22 } as const;
 export interface GizaState extends Record<string, number> {
   plateau: number;
   quarries: number;
+  tura: number;
   courses: number;
   casing: number;
   strip: number;
@@ -131,9 +135,9 @@ export interface GizaState extends Record<string, number> {
 }
 
 /** Today: the stepped core, no tip, the tunnel open, a few casing stones at the foot. */
-export const REST: GizaState = { plateau: 0, quarries: 0, courses: 1, casing: 1, strip: 1, tunnel: 1, section: 0, void: 0 };
+export const REST: GizaState = { plateau: 0, quarries: 0, tura: 0, courses: 1, casing: 1, strip: 1, tunnel: 1, section: 0, void: 0 };
 /** State the shaders are compiled in: every kind of piece, color and the open cut on screen. */
-export const WARM_UP: GizaState = { plateau: 0.5, quarries: 0.5, courses: 0.5, casing: 0.5, strip: 0.5, tunnel: 1, section: 0.5, void: 0.5 };
+export const WARM_UP: GizaState = { plateau: 0.5, quarries: 0.5, tura: 0.5, courses: 0.5, casing: 0.5, strip: 0.5, tunnel: 1, section: 0.5, void: 0.5 };
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (value: number) => {
@@ -142,7 +146,7 @@ const ease = (value: number) => {
 };
 const span = (t: number, from: number, to: number) => ease((t - from) / (to - from));
 
-const NONE = { plateau: 0, quarries: 0, courses: 0, casing: 0, strip: 0, tunnel: 0, section: 0, void: 0 } satisfies GizaState;
+const NONE = { plateau: 0, quarries: 0, tura: 0, courses: 0, casing: 0, strip: 0, tunnel: 0, section: 0, void: 0 } satisfies GizaState;
 
 /**
  * The maquette for each chapter (0 prologue, 1 plateau, 2 courses, 3 casing, 4 stripped, 5 today, 6 explore) at progress `t`. Every
@@ -150,7 +154,7 @@ const NONE = { plateau: 0, quarries: 0, courses: 0, casing: 0, strip: 0, tunnel:
  * src/cities/giza/story.ts (same order).
  */
 export function stateFor(chapter: number, t: number): GizaState {
-  const today = { courses: 1, casing: 1, strip: 1, tunnel: 1 };
+  const today = { courses: 1, casing: 1, strip: 1, tunnel: 1, tura: 0 };
   switch (chapter) {
     case 0:
       return { ...REST };
@@ -165,12 +169,14 @@ export function stateFor(chapter: number, t: number): GizaState {
         strip: 1 - span(t, 0.51, 0.54),
         plateau: span(t, 0.52, 0.72),
         quarries: span(t, 0.66, 0.96),
+        // Tura arrives last, in the same stretch it had as the third heap of `quarries`, and stays (a single key: no twitch).
+        tura: span(t, 0.84, 0.96),
       };
     case 2:
-      // The square and the heaps go first, then the trunk rises: one after the other, not at once.
-      return { ...NONE, plateau: 1 - span(t, 0, 0.25), quarries: 1 - span(t, 0, 0.25), courses: span(t, 0.22, 0.95) };
+      // The square and the heaps go first (Tura waits for the casing), then the trunk rises: one after the other, not at once.
+      return { ...NONE, tura: 1, plateau: 1 - span(t, 0, 0.25), quarries: 1 - span(t, 0, 0.25), courses: span(t, 0.22, 0.95) };
     case 3:
-      return { ...NONE, courses: 1, casing: span(t, 0.08, 0.85) };
+      return { ...NONE, tura: 1, courses: 1, casing: span(t, 0.08, 0.85) };
     case 4:
       return { ...NONE, courses: 1, casing: 1, tunnel: span(t, 0.05, 0.3), strip: span(t, 0.3, 0.85) };
     case 5:

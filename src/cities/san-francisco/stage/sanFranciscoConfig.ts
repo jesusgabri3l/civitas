@@ -92,7 +92,7 @@ export const SAN_FRANCISCO_ENV: MonumentEnvironment = {
   // Warm, low evening light from the west and a little south (~40°): the towers and cables throw long shadows along the deck.
   // The fall-off toward the tops of the towers is in the paint (`shade`).
   spot: { position: [-220, 220, 110], target: [0, 20, 0], angle: 30, penumbra: 0.9, intensity: 3.6, color: 0xffe6cc, softness: 3, decay: 2, cookie: true },
-  beam: { angle: 20, opacity: 0.04, color: 0xffe2c0 },
+  beam: { angle: 11, opacity: 0.06, color: 0xffe2c0 },
   fill: { sky: 0x9c968c, ground: 0x232220, intensity: 0.26 },
   // A faint cool counter-light from the Pacific (+z).
   rim: { color: 0x9db8cc, intensity: 0.08, position: [60, 120, 300] },
