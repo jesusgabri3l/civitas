@@ -4,8 +4,8 @@ import { $openTooltip } from '../../../state/globeStore';
 import { PALETTE } from './palette';
 import { latLonToVector3, regionOf } from './geo';
 
-/** Arcs visible at rest. */
-const MAX_REST_ARCS = 3;
+/** Arcs visible at rest in each region, so whichever side of the globe faces you always has lines. */
+const REST_ARCS_PER_REGION = 2;
 /** Arcs shown for a hovered city. */
 const MAX_FOCUS_ARCS = 3;
 const ROTATE_MIN = 4;
@@ -79,6 +79,7 @@ interface Pair {
   to: DestinationId;
   /** Angle between both cities (radians): longer arcs read better. */
   span: number;
+  region: string;
 }
 
 interface Entry {
@@ -152,16 +153,22 @@ function createArc(from: Vector3, to: Vector3): Arc {
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const keyOf = (a: DestinationId, b: DestinationId) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 const randomBetween = (min: number, max: number) => min + Math.random() * (max - min);
+/** Europe, the Americas, or Asia (east of both region starts): arcs never cross between regions. */
+const arcRegion = (lon: number) => {
+  const region = regionOf(lon);
+  return region ? `${region.lat},${region.lon}` : lon > 0 ? 'asia' : null;
+};
 
 /**
- * Thin amber arcs between cities, all derived from `cities`. At rest at most three show, and every few
- * seconds one fades while a different pair draws itself (longer, more distant pairs first). With a city in focus
+ * Thin amber arcs between cities, all derived from `cities`. At rest each region (Europe, the Americas,
+ * Asia) keeps up to two, and every few seconds one region swaps one for a different pair (longer, more distant pairs first). With a city in focus
  * (tooltip open) only that city's arcs to its closest or related cities show. A small dot travels each arc.
- * With `still` set three fixed arcs are simply there and nothing moves.
+ * With `still` set the rest arcs are simply there and nothing moves.
  */
 export class ArcLayer {
   readonly group = new Group();
   private readonly pairs: Pair[];
+  private readonly regions: string[];
   private readonly points = new Map<DestinationId, Vector3>();
   private readonly entries = new Map<string, Entry>();
   private readonly restKeys = new Set<string>();
@@ -169,37 +176,37 @@ export class ArcLayer {
   private pixelRatio = 1;
   private born = 0;
   private rotateIn = 0;
+  private rotateRegion = 0;
   private still = false;
 
   constructor() {
     cities.forEach(({ id, coordinates }) => this.points.set(id, latLonToVector3(coordinates.lat, coordinates.lon)));
-    // Only arcs inside a region (Europe, the Americas): no lines across the ocean.
-    // shortcut: a city outside every region (Asia) gets no arcs; add its region start in geo.ts when it lands.
-    this.pairs = cities.flatMap((from, i) =>
-      cities.slice(i + 1).filter((to) => {
-        const region = regionOf(from.coordinates.lon);
-        return region !== null && region === regionOf(to.coordinates.lon);
-      }).map((to) => ({
+    // Only arcs inside a region: no lines across the ocean.
+    this.pairs = cities.flatMap((from, i) => {
+      const region = arcRegion(from.coordinates.lon);
+      return cities.slice(i + 1).filter((to) => region !== null && region === arcRegion(to.coordinates.lon)).map((to) => ({
         key: keyOf(from.id, to.id),
         from: from.id,
         to: to.id,
         span: (this.points.get(from.id) as Vector3).angleTo(this.points.get(to.id) as Vector3),
-      })),
-    );
+        region: region as string,
+      }));
+    });
+    this.regions = [...new Set(this.pairs.map(({ region }) => region))];
     this.group.name = 'globe-arcs';
     this.restart(false);
   }
 
-  /** Starts over: arcs draw themselves, or three are fully drawn and static when `still`. */
+  /** Starts over: arcs draw themselves, or the rest arcs are fully drawn and static when `still`. */
   restart(still: boolean) {
     this.still = still;
     this.rotateIn = randomBetween(ROTATE_MIN, ROTATE_MAX);
     this.restKeys.clear();
     this.entries.forEach((entry) => this.hide(entry));
-    [...this.pairs]
-      .sort((a, b) => b.span - a.span)
-      .slice(0, MAX_REST_ARCS)
-      .forEach((pair, index) => {
+    const rest = this.regions.flatMap((region) =>
+      this.pairs.filter((pair) => pair.region === region).sort((a, b) => b.span - a.span).slice(0, REST_ARCS_PER_REGION),
+    );
+    rest.forEach((pair, index) => {
         this.restKeys.add(pair.key);
         const entry = this.entryFor(pair);
         entry.target = true;
@@ -207,7 +214,7 @@ export class ArcLayer {
         entry.draw = still ? 1 : 0;
         entry.fade = 1;
         entry.born = this.born++;
-        entry.travelClock = -DRAW_DELAY - index * (TRAVEL_PERIOD / MAX_REST_ARCS) - 2;
+        entry.travelClock = -DRAW_DELAY - index * (TRAVEL_PERIOD / rest.length) - 2;
       });
     this.apply(false);
   }
@@ -280,17 +287,16 @@ export class ArcLayer {
     entry.arc.dot.visible = false;
   }
 
-  /** Every few seconds: swap the oldest rest arc for a fresh pair, favouring long, distant ones. */
+  /** Every few seconds, region by region: swap that region's oldest rest arc for a fresh pair, favouring long, distant ones. */
   private rotate(deltaSeconds: number) {
     this.rotateIn -= deltaSeconds;
     if (this.rotateIn > 0) return;
     this.rotateIn = randomBetween(ROTATE_MIN, ROTATE_MAX);
-    const next = this.pickNextPair();
+    const region = this.regions[this.rotateRegion++ % this.regions.length];
+    const next = this.pickNextPair(region);
     if (!next) return;
-    if (this.restKeys.size >= MAX_REST_ARCS) {
-      const oldest = [...this.restKeys].map((key) => this.entries.get(key) as Entry).sort((a, b) => a.born - b.born)[0];
-      this.restKeys.delete(oldest.pair.key);
-    }
+    const shown = [...this.restKeys].map((key) => this.entries.get(key) as Entry).filter(({ pair }) => pair.region === region);
+    if (shown.length >= REST_ARCS_PER_REGION) this.restKeys.delete(shown.sort((a, b) => a.born - b.born)[0].pair.key);
     this.restKeys.add(next.key);
     const entry = this.entryFor(next);
     entry.born = this.born++;
@@ -298,14 +304,14 @@ export class ArcLayer {
     entry.travelClock = -2.5;
   }
 
-  private pickNextPair(): Pair | null {
+  private pickNextPair(region: string): Pair | null {
     const shownCities = new Map<DestinationId, number>();
     this.restKeys.forEach((key) => {
       const { from, to } = (this.entries.get(key) as Entry).pair;
       shownCities.set(from, (shownCities.get(from) ?? 0) + 1);
       shownCities.set(to, (shownCities.get(to) ?? 0) + 1);
     });
-    const pool = this.pairs.filter(({ key }) => !this.restKeys.has(key) && (this.entries.get(key)?.fade ?? 0) <= 0);
+    const pool = this.pairs.filter(({ key, region: r }) => r === region && !this.restKeys.has(key) && (this.entries.get(key)?.fade ?? 0) <= 0);
     const score = ({ from, to, span }: Pair) =>
       (span * randomBetween(0.6, 1.4)) / (1 + 0.45 * ((shownCities.get(from) ?? 0) + (shownCities.get(to) ?? 0)));
     return pool.sort((a, b) => score(b) - score(a))[0] ?? null;
