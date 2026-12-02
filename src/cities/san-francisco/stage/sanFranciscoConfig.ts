@@ -89,12 +89,13 @@ export const SAN_FRANCISCO_ENV: MonumentEnvironment = {
   floor: { color: 0x1b1a18, roughness: 0.7 },
   // Long and low: the bridge is 12:1 and its ends are cut at the edge of the pedestal, with no shore, hills or city.
   pedestal: { width: scene(2 * BRIDGE.halfLength) + 20, depth: 30, height: PEDESTAL_HEIGHT, color: 0x84827c, bevel: 0.2 },
-  // Warm, low evening light. The fall-off toward the tops of the towers is in the paint (`shade`), the spot is the same for all.
-  spot: { position: [-30, 300, 90], target: [0, 20, 0], angle: 34, penumbra: 0.55, intensity: 3.3, color: 0xffe6cc, softness: 3, decay: 2, cookie: true },
-  beam: { angle: 26, opacity: 0.075, color: 0xffe2c0 },
-  fill: { sky: 0xd8d4cc, ground: 0x1b1a18, intensity: 0.35 },
+  // Warm, low evening light from the west and a little south (~40°): the towers and cables throw long shadows along the deck.
+  // The fall-off toward the tops of the towers is in the paint (`shade`).
+  spot: { position: [-220, 220, 110], target: [0, 20, 0], angle: 30, penumbra: 0.9, intensity: 3.6, color: 0xffe6cc, softness: 3, decay: 2, cookie: true },
+  beam: { angle: 20, opacity: 0.04, color: 0xffe2c0 },
+  fill: { sky: 0x9c968c, ground: 0x232220, intensity: 0.26 },
   // A faint cool counter-light from the Pacific (+z).
-  rim: { color: 0x9db8cc, intensity: 0.4, position: [60, 120, 300] },
+  rim: { color: 0x9db8cc, intensity: 0.08, position: [60, 120, 300] },
   contact: { opacity: 0.4, width: scene(2 * BRIDGE.halfLength) + 10, depth: 28 },
   // The air is the fog under the roadway (`MIST`), not dust in the beam.
   dust: null,

@@ -57,12 +57,12 @@ export const DJENNE_ENV: MonumentEnvironment = {
   fog: { near: 300, far: 800 },
   floor: { color: 0x151a08, roughness: 0.7 },
   pedestal: { width: PEDESTAL_WIDTH, depth: PEDESTAL_WIDTH, height: PEDESTAL_HEIGHT, color: 0x8a847a, bevel: 0.2 },
-  // Mid-morning of the dry season: warm and high from the east, over the qibla wall; short shadows, each toron casting its dot.
-  spot: { position: [230, 190, 40], target: [0, 8, 0], angle: 16, penumbra: 0.85, intensity: 3, color: 0xffe2b8, softness: 3, decay: 2, cookie: false },
-  beam: { angle: 12, opacity: 0.05, color: 0xffe2b8 },
-  fill: { sky: 0xe6dcc8, ground: 0x1b200c, intensity: 0.4 },
+  // Same light as the Taj Mahal: a high spot from the front right, a mid-tone fill in the hue of the city and a faint rim.
+  spot: { position: [93, 218, 192], target: [0, 8, 0], angle: 16, penumbra: 0.9, intensity: 3.4, color: 0xffe2b8, softness: 3, decay: 2, cookie: false },
+  beam: { angle: 12, opacity: 0.04, color: 0xffe2b8 },
+  fill: { sky: 0x98a074, ground: 0x1b200c, intensity: 0.26 },
   // A faint counter-light from the west, warm-neutral: a cool one paints a blue band on the floor behind the maquette.
-  rim: { color: 0xd9cfbf, intensity: 0.25, position: [-250, 60, 40] },
+  rim: { color: 0xd9cfbf, intensity: 0.08, position: [-250, 60, 40] },
   contact: { opacity: 0.4, width: scene(MOSQUE.platform.size) + 6, depth: scene(MOSQUE.platform.size) + 6 },
   dust: { color: 0xffe2b8, baseAlpha: 0.12, size: 0.8 },
   shadows: true,

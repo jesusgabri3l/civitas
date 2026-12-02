@@ -78,12 +78,12 @@ export const GIZA_ENV: MonumentEnvironment = {
   fog: { near: 330, far: 900 },
   floor: { color: 0x1c1409, roughness: 0.7 },
   pedestal: { width: scene(2 * PYRAMID.halfBase) + 17, depth: scene(2 * PYRAMID.halfBase) + 17, height: PEDESTAL_HEIGHT, color: 0x8a847a, bevel: 0.2 },
-  // Dawn from the east, low and warm: it rakes the courses of the east face and leaves the north one in a long shadow.
-  spot: { position: [290, 100, 70], target: [0, 12, 0], angle: 15, penumbra: 0.85, intensity: 3, color: 0xffd9a8, softness: 3, decay: 2, cookie: false },
-  beam: { angle: 11, opacity: 0.05, color: 0xffd9a8 },
-  fill: { sky: 0xe6dcc8, ground: 0x241a0c, intensity: 0.4 },
+  // Same light as the Taj Mahal: a high spot from the front right, a mid-tone fill in the hue of the city and a faint rim.
+  spot: { position: [96, 229, 198], target: [0, 12, 0], angle: 15, penumbra: 0.9, intensity: 3, color: 0xffd9a8, softness: 3, decay: 2, cookie: false },
+  beam: { angle: 11, opacity: 0.04, color: 0xffd9a8 },
+  fill: { sky: 0xa8946c, ground: 0x241a0c, intensity: 0.38 },
   // A faint cool counter-light from the west.
-  rim: { color: 0x9db8e8, intensity: 0.35, position: [-250, 60, 40] },
+  rim: { color: 0x9db8e8, intensity: 0.08, position: [-250, 60, 40] },
   contact: { opacity: 0.4, width: scene(2 * PYRAMID.halfBase) + 6, depth: scene(2 * PYRAMID.halfBase) + 6 },
   dust: { color: 0xffd9a8, baseAlpha: 0.12, size: 0.8 },
   shadows: true,
