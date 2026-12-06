@@ -8,17 +8,34 @@
   }
 }
 
-// Live coordinates (bottom right). The bottom-left corner holds the controls.
+// Creator byline over the live coordinates (bottom right). The bottom-left corner holds the controls.
 .the-overlay-coordinates {
   @include label-mono;
   @include text-halo;
   position: fixed;
   right: max(#{$overlay-inset}, env(safe-area-inset-right));
   bottom: max(#{$overlay-inset}, env(safe-area-inset-bottom));
-  margin: 0;
   color: $color-text-muted;
-  font-variant-numeric: tabular-nums;
+  text-align: right;
   pointer-events: none;
+
+  &__byline {
+    margin: 0 0 0.45rem;
+    font-size: 0.625rem;
+    opacity: 0.8;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      pointer-events: auto;
+    }
+  }
+
+  &__value {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 // Controls: a quiet list in the bottom-left corner, no pills, so the globe stays free to grab. Light key, muted action, two aligned columns.

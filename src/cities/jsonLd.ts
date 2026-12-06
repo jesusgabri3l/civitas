@@ -5,7 +5,7 @@ import type { Lang } from '../i18n/lang';
 import { AUTHOR } from '../data/author';
 
 const SITE_NAME = 'Civitas';
-const PERSON = { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, sameAs: AUTHOR.sameAs };
+const PERSON = { '@type': 'Person', name: AUTHOR.name, alternateName: AUTHOR.alternateName, url: AUTHOR.url, sameAs: AUTHOR.sameAs };
 
 /** Structured data of the hub: the site and the list of its monuments (from the registry, so a new city joins on its own). `home` comes localized. */
 export function websiteJsonLd(site: URL, home: PageMeta, lang: Lang) {
